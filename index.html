@@ -535,6 +535,14 @@
         </li>
         <li>
           <div>
+            <h3>Post-quantum PKI and TLS, in the browser</h3>
+            <p>Three lab pages on the testbed. <code>/pki</code> makes and checks certificate chains signed with ML-DSA (RFC&nbsp;9881) or one of RFC&nbsp;10073&rsquo;s 18 composites; <code>/tls</code> runs a TLS&nbsp;1.3 handshake over RFC&nbsp;10024&rsquo;s hybrids, step by step; <code>/ca</code> runs a three-tier CA with revocation lists, CMP with ML-KEM, ACME, a PKCS#11&nbsp;3.2 token model and Merkle Tree Certificates (an Internet-Draft). The pages reproduce the standards&rsquo; own examples where they publish them, and pass every case of Project Wycheproof&rsquo;s files for ML-DSA, ML-KEM, the composites&rsquo; traditional halves and TLS key shares. In CI, independent implementations check what the pages make, and for several the pages check theirs in turn: OpenSSL, Bouncy Castle, Go, Pebble, lego, Kryoptic and the PLANTS working group&rsquo;s demo.</p>
+            <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/pki">Open the PKI lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/tls">TLS lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/ca">CA lab</a></p>
+          </div>
+          <div class="ev"><span class="tag">official vectors</span><span class="tag">two implementations agree</span><span class="tag sim">simulated</span></div>
+        </li>
+        <li>
+          <div>
             <h3>QSH: quantum-safe building blocks that run in your browser</h3>
             <p>A second public demo, open source under Apache-2.0. A hybrid ML-KEM-768 + X25519 key exchange, ML-DSA-65 signatures, garbled-circuit MPC and CKKS homomorphic encryption run in the visitor&rsquo;s browser; the BB84 channel is simulated. On its validations page, the ML-KEM-768 library runs NIST&rsquo;s ACVP cases, and the IKEv2 key derivation (RFC 7296) is checked against NIST CAVP vectors. The RFC 9370 and RFC 8784 layers have no official vectors and are computed from the RFCs. The same page checks the demo&rsquo;s own CycloneDX&nbsp;1.7 CBOM against its schema and reads each algorithm against the transition dates in NIST IR 8547 (final, October 2026), year by year from 2026 to 2037.</p>
             <p class="links"><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/validations">Validations page</a><a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid">Repository</a></p>
@@ -700,7 +708,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>Quantum Daemons, Japan. The open-source work can be supported through <a href="https://github.com/sponsors/Quantum-Daemons">GitHub Sponsors</a>.</p>
-    <p>Page last reviewed: 25 November 2026. Use of AI tools: the text and figures were drafted with Anthropic's Claude and reviewed by me before publishing.</p>
+    <p>Page last reviewed: 3 December 2026. Use of AI tools: the text and figures were drafted with Anthropic's Claude and reviewed by me before publishing.</p>
   </div>
 </footer>
 
