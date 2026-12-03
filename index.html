@@ -544,8 +544,8 @@
         <li>
           <div>
             <h3>QSH: quantum-safe building blocks that run in your browser</h3>
-            <p>A second public demo, open source under Apache-2.0. A hybrid ML-KEM-768 + X25519 key exchange, ML-DSA-65 signatures, garbled-circuit MPC and CKKS homomorphic encryption run in the visitor&rsquo;s browser; the BB84 channel is simulated. On its validations page, the ML-KEM-768 library runs NIST&rsquo;s ACVP cases, and the IKEv2 key derivation (RFC 7296) is checked against NIST CAVP vectors. The RFC 9370 and RFC 8784 layers have no official vectors and are computed from the RFCs. The same page checks the demo&rsquo;s own CycloneDX&nbsp;1.7 CBOM against its schema and reads each algorithm against the transition dates in NIST IR 8547 (final, October 2026), year by year from 2026 to 2037.</p>
-            <p class="links"><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/validations">Validations page</a><a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid">Repository</a></p>
+            <p>A second public demo, open source under Apache-2.0. A hybrid ML-KEM-768 + X25519 key exchange, ML-DSA-65 signatures, garbled-circuit MPC and CKKS homomorphic encryption run in the visitor&rsquo;s browser; the BB84 channel is simulated. On its validations page, the ML-KEM-768 library runs NIST&rsquo;s ACVP cases, and the IKEv2 key derivation (RFC 7296) is checked against NIST CAVP vectors. The RFC 9370 and RFC 8784 layers have no official vectors and are computed from the RFCs. The same page checks the demo&rsquo;s own CycloneDX&nbsp;1.7 CBOM against its schema and reads each algorithm against the transition dates in NIST IR 8547 (final, October 2026), year by year from 2026 to 2037. It also builds C2PA&nbsp;2.5 manifests signed with ML-DSA-65 in the visitor&rsquo;s tab; the C2PA SDK&rsquo;s own command-line tool, c2patool&nbsp;0.29.0, reads the same manifests signed with Ed25519 as valid, and does not yet read ML-DSA claim signatures.</p>
+            <p class="links"><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/validations">Validations page</a><a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid">Repository</a><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/feeds/regulatory-clock.atom">Regulatory clock feed (Atom, CC0)</a></p>
           </div>
           <div class="ev"><span class="tag">official vectors</span><span class="tag">computed from the spec</span><span class="tag sim">simulated</span></div>
           <figure class="evfig" aria-labelledby="fqsh-title">
@@ -673,6 +673,16 @@
       <h2 id="next-h">In preparation</h2>
       <div class="soon">
         <p>Re-runnable test reports, run on my own testbed, for the software versions and configurations an organization names, each with a cryptographic bill of materials (CBOM). No access to, or scanning of, the organization&rsquo;s systems.</p>
+        <p><strong>CBOM deadline monitoring.</strong> A hosted service that checks the CycloneDX CBOMs you produce and upload yourself against public, versioned rules, each with its primary source and the date it was read, checks them again when a rule changes, and tells you which rule matched and where it comes from. It never scans your systems and gives no advice.</p>
+        <p>Beta intents are welcome: write to the address below and tell us</p>
+        <ol>
+          <li>whether you answer supplier questions on post-quantum readiness (such as the Australian, US and UK agencies&rsquo; questions to vendors), supply US federal agencies, are covered by NIS2, or sell into the UK or Japan;</li>
+          <li>how many products you would monitor;</li>
+          <li>whether you would rather pay per product or for a block of checks;</li>
+          <li>whether you would need to buy through a cloud marketplace; and</li>
+          <li>whether you need your CBOMs checked against CISA&rsquo;s forthcoming minimum elements for a CBOM.</li>
+        </ol>
+        <p>We would also like to hear whether you would use machine-readable marking of AI outputs in CI, federated learning across your own browsers, or a public, signed record of a homomorphic-encryption parameter set checked against the published security tables.</p>
         <p class="muted">Not available yet. The open testbed, the measurements and the upstream work stay public either way.</p>
       </div>
     </div>
