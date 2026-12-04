@@ -19,276 +19,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #F3F5F7;     /* lab bench white */
-    --panel: #FFFFFF;
-    --ink: #16202A;       /* rack charcoal */
-    --ink-2: #4B5866;
-    --rule: #D3D9E0;
-    --fiber: #F2C230;     /* single-mode jacket yellow: lines only, never text */
-    --pulse: #FFF7D1;
-    --apc: #127A55;       /* APC connector green */
-    --upc: #1F4FB8;       /* UPC connector blue: links */
-    /* Chart colours, checked with the dataviz palette validator against --panel */
-    --viz-before: #86b6ef; /* ordinal pair, light: before (2.11:1, labelled) */
-    --viz-after: #1c5cab;  /* ordinal pair, light: after */
-    --viz-dot: #2a78d6;    /* single series */
-    --viz-axis: #C3CBD3;
-    --sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0F1419;
-      --panel: #161D24;
-      --ink: #E6EBF0;
-      --ink-2: #A3AFBB;
-      --rule: #2B3641;
-      --pulse: #FFF7D1;
-      --apc: #3DBB88;
-      --upc: #93B2FF;
-      --viz-before: #1c5cab; /* ordinal pair, dark: before (2.56:1, labelled) */
-      --viz-after: #86b6ef;
-      --viz-dot: #3987e5;
-      --viz-axis: #3A4652;
-    }
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 18px;
-    line-height: 1.55;
-    font-kerning: normal;
-  }
-  a { color: var(--upc); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 3px solid var(--upc); outline-offset: 3px; border-radius: 2px; }
-  code, .id { font-family: var(--mono); font-size: 0.89em; letter-spacing: 0; }
-
-  .wrap { max-width: 1088px; margin: 0 auto; padding: 0 24px; }
-  .prose { max-width: 66ch; }
-
-  /* Header */
-  .site-head { padding: 28px 0 0; }
-  .site-head .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 28px; }
-  .name { font-weight: 700; font-size: 21px; letter-spacing: -0.005em; color: var(--ink); text-decoration: none; }
-  .site-head nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; font-size: 16px; }
-
-  /* Hero */
-  .hero { padding: 64px 0 24px; }
-  h1 {
-    font-size: clamp(36px, 5.4vw, 60px);
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    margin: 0 0 24px;
-    max-width: 15ch;
-  }
-  .lead { font-size: 21px; line-height: 1.5; margin: 0 0 12px; max-width: 58ch; }
-  .lead + p { color: var(--ink-2); margin: 0; max-width: 58ch; }
-
-  /* Key-path schematic */
-  .schematic { margin: 48px 0 0; padding: 28px 28px 22px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
-  .schematic svg { display: block; width: 100%; height: auto; }
-  .node rect { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
-  .node.sim rect { stroke-dasharray: 6 5; }
-  .node .t { font-family: var(--sans); font-weight: 700; font-size: 18px; fill: var(--ink); }
-  .node .s { font-family: var(--sans); font-size: 14.5px; fill: var(--ink-2); }
-  .node .m { font-family: var(--mono); font-size: 13.5px; fill: var(--ink-2); }
-  .fiber { fill: none; stroke: var(--fiber); stroke-width: 7; stroke-linecap: round; }
-  .pulse { fill: none; stroke: var(--pulse); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 46 2400; stroke-dashoffset: 46; opacity: 0; }
-  .ferrule { fill: var(--apc); }
-  .flag rect { fill: var(--panel); stroke: var(--ink); stroke-width: 1.2; }
-  .flag.sim rect { stroke-dasharray: 4 3; }
-  .flag text { font-family: var(--sans); font-size: 13.5px; fill: var(--ink); }
-  .flag line { stroke: var(--ink); stroke-width: 1.2; }
-  @media (prefers-reduced-motion: no-preference) {
-    .pulse { animation: travel 1.5s cubic-bezier(.45,.05,.35,1) forwards; }
-    .pulse.p2 { animation-delay: .15s; }
-    .pulse.p3 { animation-delay: .9s; }
-    .pulse.p4 { animation-delay: 1.05s; }
-    .pulse.p5 { animation-delay: .35s; animation-duration: 2.1s; }
-    @keyframes travel {
-      0% { opacity: 1; stroke-dashoffset: 46; }
-      92% { opacity: 1; }
-      100% { opacity: 0; stroke-dashoffset: -700; }
-    }
-  }
-  .schematic figcaption { margin-top: 18px; font-size: 16px; color: var(--ink-2); max-width: 70ch; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--ink-2); }
-  .legend li { display: flex; align-items: center; gap: 8px; }
-  .sw { display: inline-block; width: 22px; height: 14px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--panel); }
-  .sw.sim { border-style: dashed; }
-  .sw.fib { border: 0; height: 6px; border-radius: 3px; background: var(--fiber); }
-
-  /* Narrow-screen version of the schematic: one vertical fiber run */
-  .trace { display: none; }
-  @media (max-width: 820px) {
-    .schematic { padding: 20px 16px 18px; }
-    .schematic svg { display: none; }
-    .trace { display: block; }
-  }
-  .lane { margin: 0 0 22px; }
-  .lane h3 { font-size: 16px; font-weight: 700; margin: 0 0 10px; color: var(--ink-2); }
-  .lane ol { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
-  .lane ol::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 6px; border-radius: 3px; background: var(--fiber); }
-  .lane li { position: relative; margin: 0 0 10px; padding: 10px 12px; background: var(--panel); border: 1.5px solid var(--ink); border-radius: 6px; }
-  .lane li.sim { border-style: dashed; }
-  .lane li::before { content: ""; position: absolute; left: -26px; top: 16px; width: 10px; height: 14px; border-radius: 2px; background: var(--apc); }
-  .lane .t { display: block; font-weight: 700; font-size: 17px; }
-  .lane .s { display: block; font-size: 15px; color: var(--ink-2); }
-
-  /* Sections */
-  section { padding: 72px 0 0; }
-  h2 { font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 700; margin: 0 0 18px; }
-  section > .wrap > p { max-width: 66ch; }
-  .muted { color: var(--ink-2); }
-
-  /* Evidence tags: styled like cable flag labels */
-  .tag {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 14.5px; line-height: 1; white-space: nowrap;
-    padding: 6px 9px 6px 8px; border: 1.3px solid var(--ink); border-radius: 4px; background: var(--panel); color: var(--ink);
-  }
-  .tag::before { content: ""; width: 9px; height: 9px; border-radius: 1px; background: var(--ink); }
-  .tag.sim { border-style: dashed; }
-  .tag.sim::before { background: transparent; border: 1.3px dashed var(--ink); width: 7px; height: 7px; }
-  .tag.meas::before { width: 11px; height: 9px; background: linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 4.5px, var(--ink) 4.5px 6px, transparent 6px 9px, var(--ink) 9px 10.5px, transparent 10.5px); }
-  .tag.merged::before { background: var(--apc); }
-  .tag.run::before { background: transparent; border: 1.3px solid var(--ink); width: 7px; height: 7px; }
-  .tag.base::before { width: 11px; height: 9px; border-radius: 0; background: linear-gradient(180deg, transparent 0 3px, var(--ink) 3px 4.5px, transparent 4.5px 6px, var(--ink) 6px 7.5px, transparent 7.5px); }
-  .after-list { margin: 18px 0 0; max-width: 66ch; }
-  .record { margin: 4px 0 0; padding: 0 0 0 1.1em; max-width: 66ch; }
-  .record li { margin: 0 0 6px; }
-  .record li::marker { color: var(--ink-2); }
-
-  /* What you can check today */
-  .register { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
-  .register > li { display: grid; grid-template-columns: minmax(0, 1fr) 13.5em; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
-  .register > li > div > h3 { font-size: 19px; line-height: 1.3; margin: 0 0 6px; }
-  .register > li > div > p { margin: 0; max-width: 62ch; }
-  .register .links { margin-top: 8px; font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-  .register .links a { white-space: nowrap; }
-  .register .ev { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 3px; }
-  @media (max-width: 720px) {
-    .register > li { grid-template-columns: 1fr; }
-    .register .ev { flex-direction: row; flex-wrap: wrap; order: -1; padding-top: 0; }
-  }
-
-  /* Evidence figures inside the register: full row width */
-  .register .evfig { grid-column: 1 / -1; min-width: 0; margin: 4px 0 0; padding: 22px 24px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
-  .fhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 20px; margin: 0 0 16px; }
-  .ftitle { font-weight: 700; font-size: 17px; line-height: 1.35; margin: 0; max-width: 62ch; }
-  .fsub { font-size: 15px; line-height: 1.45; color: var(--ink-2); margin: 3px 0 0; max-width: 72ch; }
-  .ftags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .fkey { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0 0 18px; padding: 0; font-size: 15px; color: var(--ink-2); }
-  .fkey li { display: flex; align-items: center; gap: 8px; }
-  .key { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
-  .k-before { background: var(--viz-before); }
-  .k-after { background: var(--viz-after); }
-  .multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px 48px; }
-  .smult h4 { font-size: 16px; line-height: 1.3; margin: 0; }
-  .smult .psub { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); margin: 3px 0 14px; }
-  .brow, .frow { margin: 0 0 10px; }
-  .rl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 15px; margin: 0 0 3px; }
-  .rl .cnt { color: var(--ink-2); }
-  [data-tip]:focus-visible { outline: 2px solid var(--upc); outline-offset: 4px; border-radius: 4px; }
-  .track { --tipw: 64px; display: flex; align-items: center; height: 26px; border-left: 1px solid var(--viz-axis); }
-  .bar { flex: none; height: 22px; width: calc((100% - var(--tipw)) * var(--w)); border-radius: 0 4px 4px 0; }
-  .bval { margin-left: 8px; font-size: 15px; font-weight: 700; white-space: nowrap; }
-  .axis { position: relative; height: 24px; margin: 4px 64px 0 0; border-top: 1px solid var(--viz-axis); font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .axis span { position: absolute; top: 5px; left: var(--x); transform: translateX(-50%); white-space: nowrap; line-height: 1; }
-  .axis span::before { content: ""; position: absolute; left: 50%; top: -10px; width: 1px; height: 5px; background: var(--viz-axis); }
-  .scale-note { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-2); }
-  .forest { padding: 0 24px; }
-  .ftrack { position: relative; height: 26px; }
-  .ftrack .zero { position: absolute; top: -2px; bottom: -2px; left: var(--z); width: 1px; background: var(--viz-axis); }
-  .ftrack .ci { position: absolute; top: 12px; height: 2px; left: var(--a); width: calc(var(--b) - var(--a)); background: var(--viz-dot); border-radius: 1px; }
-  .ftrack .ci::before, .ftrack .ci::after { content: ""; position: absolute; top: -5px; width: 2px; height: 12px; background: var(--viz-dot); border-radius: 1px; }
-  .ftrack .ci::before { left: -1px; }
-  .ftrack .ci::after { right: -1px; }
-  .ftrack .pt { position: absolute; top: 13px; left: var(--x); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--viz-dot); box-shadow: 0 0 0 2px var(--panel); }
-  .forest .axis { margin-right: 0; }
-  .fdir { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
-  .fdir span:last-child { margin-left: auto; }
-  .evfig video { display: block; width: 100%; max-width: 1040px; height: auto; aspect-ratio: 1040 / 694; border-radius: 6px; background: #05080C; }
-  .evfig figcaption { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 78ch; }
-  .evfig figcaption p { margin: 0; }
-  .evfig figcaption p + p { margin-top: 8px; }
-  .tnote { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); }
-  .fsrc { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); max-width: 78ch; }
-  .tview { margin: 14px 0 0; font-size: 15px; }
-  .tview summary { cursor: pointer; color: var(--upc); width: max-content; max-width: 100%; }
-  .tview summary:focus-visible { outline: 3px solid var(--upc); outline-offset: 3px; border-radius: 2px; }
-  .twrap { overflow-x: auto; margin: 10px 0 0; }
-  .tview table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 100%; }
-  .tview th, .tview td { text-align: left; padding: 7px 18px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .tview thead th { font-weight: 700; border-bottom-color: var(--viz-axis); }
-  .tview tbody th { font-weight: 400; color: var(--ink-2); }
-  .viz-tip { position: fixed; z-index: 10; max-width: 320px; padding: 8px 10px; font-size: 14px; line-height: 1.4; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, .14); pointer-events: none; }
-  @media (max-width: 560px) {
-    .register .evfig { padding: 18px 16px 14px; }
-    .forest { padding: 0 18px; }
-  }
-
-  /* Vocabulary */
-  .vocab { margin: 8px 0 0; display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 16px 28px; max-width: 980px; }
-  .vocab dt { padding-top: 2px; }
-  .vocab dd { margin: 0; max-width: 60ch; }
-  @media (max-width: 720px) { .vocab { grid-template-columns: 1fr; gap: 6px; } .vocab dd { margin-bottom: 14px; } }
-
-  .nots { margin: 8px 0 0; padding: 0 0 0 1.1em; max-width: 66ch; }
-  .nots li { margin: 0 0 10px; }
-  .nots li::marker { color: var(--ink-2); }
-
-  .soon { margin-top: 8px; padding: 18px 20px; border: 1.5px dashed var(--rule); border-radius: 8px; max-width: 72ch; }
-  .soon p { margin: 0; }
-  .soon p + p { margin-top: 8px; }
-
-  .contact { list-style: none; margin: 8px 0 0; padding: 0; }
-  .contact li { margin: 0 0 8px; }
-
-  .site-foot { margin-top: 88px; padding: 28px 0 40px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
-  .site-foot p { margin: 0 0 6px; max-width: 80ch; }
-
-  @media (max-width: 560px) {
-    body { font-size: 17px; }
-    .wrap { padding: 0 16px; }
-    .hero { padding-top: 44px; }
-    .lead { font-size: 19px; }
-    section { padding-top: 56px; }
-    h2 { font-size: 26px; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css?v=20261204a">
+<script>
+  // Draw the view the address names before the page appears (assets/site.js takes over from here).
+  (() => {
+    const views = ['overview', 'work', 'upstream', 'updates', 'labels', 'not', 'next', 'about', 'contact'];
+    const legacy = { '': 'overview', top: 'overview', overview: 'overview', check: 'work', upstream: 'upstream',
+      updates: 'updates', labels: 'labels', not: 'not', next: 'next', about: 'about', contact: 'contact' };
+    const h = location.hash.replace(/^#/, '');
+    let view = legacy[h];
+    if (h.startsWith('/')) { const v = h.slice(1).split('/')[0]; view = views.includes(v) ? v : 'overview'; }
+    else if (!view && /^w-/.test(h)) view = 'work';
+    if (view) { document.documentElement.classList.add('spa'); document.documentElement.dataset.view = view; }
+  })();
+</script>
+<script src="assets/site.js?v=20261204a" defer onerror="document.documentElement.classList.remove('spa')"></script>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="name" href="#top" id="top">Quantum Daemons</a>
-    <nav aria-label="Main">
-      <ul>
+    <div class="bar-top">
+      <a class="name" href="#top" id="top">Quantum Daemons</a>
+      <ul class="out" aria-label="Elsewhere">
+        <li class="status" id="bar-status">
+          <a href="#overview"><img src="https://healthchecks.io/badge/8790786f-e1af-4991-9ae0-4b24d4/rrMLp0nE/testbed.svg" alt="Testbed status from Healthchecks.io" height="20" decoding="async"></a>
+          <a href="#overview"><img src="https://healthchecks.io/badge/8790786f-e1af-4991-9ae0-4b24d4/2wd1Gc5C/qsh.svg" alt="QSH status from Healthchecks.io" height="20" decoding="async"></a>
+        </li>
         <li><a href="https://pqc-qkd-hybrid.daemons.jp/">Live testbed</a></li>
-        <li><a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork">Source</a></li>
-        <li><a href="https://www.linkedin.com/in/amon-koike-826013300/">LinkedIn</a></li>
+        <li class="extra"><a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork">Source</a></li>
+        <li class="extra"><a href="https://www.linkedin.com/in/amon-koike-826013300/">LinkedIn</a></li>
+      </ul>
+    </div>
+    <nav class="views-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#check">Work</a></li>
+        <li><a href="#upstream">Upstream</a></li>
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="#labels">Labels</a></li>
+        <li><a href="#not">What this is not</a></li>
+        <li><a href="#next">In preparation</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <h1>Quantum-safe networking, checked in public.</h1>
+<main id="main" tabindex="-1">
+  <section id="overview" data-view-id="overview" aria-labelledby="overview-h">
+    <div class="wrap hero">
+      <h1 id="overview-h" tabindex="-1">Quantum-safe networking, checked in public.</h1>
       <p class="lead">Quantum Daemons is a one-person research organization in Japan. I measure and test hybrid post-quantum (PQC) and quantum key distribution (QKD) setups in open-source VPN and key-management software, and publish the code and the counting rules behind each result so that others can check it.</p>
       <p>It is not a consultancy. Each result states what was tested, in which versions and configuration, and how it was evidenced.</p>
+
+      <p class="live" id="live-status">Live status, checked from outside every five minutes by Healthchecks.io:
+        <a href="https://pqc-qkd-hybrid.daemons.jp/"><img src="https://healthchecks.io/badge/8790786f-e1af-4991-9ae0-4b24d4/rrMLp0nE/testbed.svg" alt="Testbed: up, late or down, from Healthchecks.io" height="20" decoding="async"></a>
+        <a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/"><img src="https://healthchecks.io/badge/8790786f-e1af-4991-9ae0-4b24d4/2wd1Gc5C/qsh.svg" alt="QSH: up, late or down, from Healthchecks.io" height="20" decoding="async"></a>
+      </p>
+      <ul class="starts">
+        <li><a href="#check">What you can check today →</a></li>
+        <li><a href="#upstream">Upstream contributions →</a></li>
+        <li><a href="#updates">Updates →</a></li>
+      </ul>
 
       <figure class="schematic" aria-labelledby="schem-cap">
         <svg viewBox="0 0 1040 400" role="img" aria-labelledby="schem-title schem-desc">
@@ -403,237 +198,380 @@
         <figcaption id="schem-cap">The public testbed. The VPN software, the post-quantum key exchanges and the key derivation run for real; the QKD layer is simulated. arnika runs at a commit of its main branch (after PR #51 was merged), not a release. Live at <a href="https://pqc-qkd-hybrid.daemons.jp/">pqc-qkd-hybrid.daemons.jp</a>.</figcaption>
       </figure>
     </div>
-  </div>
+  </section>
 
-  <section id="check" aria-labelledby="check-h">
+  <section id="check" data-view-id="work" aria-labelledby="check-h">
     <div class="wrap">
-      <h2 id="check-h">What you can check today</h2>
+      <h2 id="check-h" tabindex="-1">What you can check today</h2>
       <p class="muted">Each item links to the place where it can be verified.</p>
       <ul class="register">
-        <li>
-          <div>
-            <h3>Three fixes merged into arnika</h3>
-            <p>arnika is the open-source tool that combines QKD and post-quantum keys for VPN tunnels. I am a member of the arnika-project GitHub organization (invited by the maintainers, August 2026).</p>
-            <p class="links"><a href="https://github.com/arnika-project/arnika/pull/42">PR #42</a><a href="https://github.com/arnika-project/arnika/pull/44">PR #44</a><a href="https://github.com/arnika-project/arnika/pull/49">PR #49</a></p>
-          </div>
-          <div class="ev"><span class="tag merged">merged upstream</span></div>
-        </li>
-        <li>
-          <div>
-            <h3>Before and after: arnika PR #51</h3>
-            <p>PPK rotations on the IPsec (strongSwan) lane, recorded for 168 hours on each side of a pull request by another contributor (open at the time, merged on 20 November 2026) and compared under rules fixed before the runs. The counting script and the counts are published; the container logs, which carry credential IDs and host identities, are withheld. The numbers were posted on the pull request on 12 October 2026.</p>
-            <p class="links"><a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/main/docs/measurements/2026-10-ppk-before-after">Measurement report</a><a href="https://github.com/arnika-project/arnika/pull/51#issuecomment-6117990327">Numbers on PR #51</a></p>
-          </div>
-          <div class="ev"><span class="tag meas">measured</span></div>
-          <figure class="evfig" aria-labelledby="f51-title">
-            <div class="fhead">
-              <div>
-                <p class="ftitle" id="f51-title">PPK rotation failures per 1,000 rotations, before and after arnika PR #51</p>
-                <p class="fsub">strongSwan IKEv2 lane of the public testbed. Two of the failure classes are shown; the table view lists all of them.</p>
-              </div>
-              <div class="ftags"><span class="tag meas">measured</span></div>
+        <li id="w-arnika-fixes" data-areas="upstream">
+          <div class="tile-head">
+            <div>
+              <h3>Three fixes merged into arnika</h3>
+              <p class="gist">Pull requests #42, #44 and #49, merged in August and September 2026.</p>
             </div>
-            <ul class="fkey" aria-label="Legend">
-              <li><span class="key k-before" aria-hidden="true"></span><span>Before: arnika <span class="id">3a8cc13</span> (main), 25&nbsp;Sep–2&nbsp;Oct 2026, 168&nbsp;h</span></li>
-              <li><span class="key k-after" aria-hidden="true"></span><span>After: arnika <span class="id">f4cf9ba</span> (PR #51 as of 24&nbsp;Sep), 3–8&nbsp;Oct 2026, 121.6&nbsp;h</span></li>
-            </ul>
-            <div class="multiples">
-              <div class="smult" role="group" aria-labelledby="f51-c3">
-                <h4 id="f51-c3">Race condition (C3)</h4>
-                <p class="psub">The comparison fixed before the runs. One-sided p&nbsp;=&nbsp;9.04&nbsp;×&nbsp;10<sup>−5</sup>, exact conditional binomial test.</p>
-                <div class="brow" data-tip="Before (arnika 3a8cc13, 168 h): 31 of 20,155 PPK rotations failed from a race condition, 1.54 per 1,000. All 31 were in intervals where alice was the primary.">
-                  <div class="rl"><span>Before</span><span class="cnt">31 of 20,155</span></div>
-                  <div class="track"><span class="bar k-before" style="--w: 0.7690"></span><span class="bval">1.54</span></div>
+            <div class="ev"><span class="tag merged">merged upstream</span></div>
+          </div>
+          <div class="tile-body" id="w-arnika-fixes-body">
+              <p>arnika is the open-source tool that combines QKD and post-quantum keys for VPN tunnels. I am a member of the arnika-project GitHub organization (invited by the maintainers, August 2026).</p>
+              <p class="links"><a href="https://github.com/arnika-project/arnika/pull/42">PR #42</a><a href="https://github.com/arnika-project/arnika/pull/44">PR #44</a><a href="https://github.com/arnika-project/arnika/pull/49">PR #49</a></p>
+          </div>
+        </li>
+        <li id="w-arnika-51" data-areas="testbed">
+          <div class="tile-head">
+            <div>
+              <h3>Before and after: arnika PR #51</h3>
+              <p class="gist">PPK rotation failures on the IPsec lane, 168 hours on each side of a pull request, compared under rules fixed before the runs.</p>
+            </div>
+            <div class="ev"><span class="tag meas">measured</span></div>
+          </div>
+          <div class="tile-body" id="w-arnika-51-body">
+              <p>PPK rotations on the IPsec (strongSwan) lane, recorded for 168 hours on each side of a pull request by another contributor (open at the time, merged on 20 November 2026) and compared under rules fixed before the runs. The counting script and the counts are published; the container logs, which carry credential IDs and host identities, are withheld. The numbers were posted on the pull request on 12 October 2026.</p>
+              <p class="links"><a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/main/docs/measurements/2026-10-ppk-before-after">Measurement report</a><a href="https://github.com/arnika-project/arnika/pull/51#issuecomment-6117990327">Numbers on PR #51</a></p>
+            <figure class="evfig" aria-labelledby="f51-title">
+              <div class="fhead">
+                <div>
+                  <p class="ftitle" id="f51-title">PPK rotation failures per 1,000 rotations, before and after arnika PR #51</p>
+                  <p class="fsub">strongSwan IKEv2 lane of the public testbed. Two of the failure classes are shown; the table view lists all of them.</p>
                 </div>
-                <div class="brow" data-tip="After (arnika f4cf9ba, 121.6 h): 4 of 14,595 PPK rotations failed from a race condition, 0.27 per 1,000. All 4 were in intervals where alice was the backup.">
-                  <div class="rl"><span>After</span><span class="cnt">4 of 14,595</span></div>
-                  <div class="track"><span class="bar k-after" style="--w: 0.1370"></span><span class="bval">0.27</span></div>
+                <div class="ftags"><span class="tag meas">measured</span></div>
+              </div>
+              <ul class="fkey" aria-label="Legend">
+                <li><span class="key k-before" aria-hidden="true"></span><span>Before: arnika <span class="id">3a8cc13</span> (main), 25&nbsp;Sep–2&nbsp;Oct 2026, 168&nbsp;h</span></li>
+                <li><span class="key k-after" aria-hidden="true"></span><span>After: arnika <span class="id">f4cf9ba</span> (PR #51 as of 24&nbsp;Sep), 3–8&nbsp;Oct 2026, 121.6&nbsp;h</span></li>
+              </ul>
+              <div class="multiples">
+                <div class="smult" role="group" aria-labelledby="f51-c3">
+                  <h4 id="f51-c3">Race condition (C3)</h4>
+                  <p class="psub">The comparison fixed before the runs. One-sided p&nbsp;=&nbsp;9.04&nbsp;×&nbsp;10<sup>−5</sup>, exact conditional binomial test.</p>
+                  <div class="brow" data-tip="Before (arnika 3a8cc13, 168 h): 31 of 20,155 PPK rotations failed from a race condition, 1.54 per 1,000. All 31 were in intervals where alice was the primary.">
+                    <div class="rl"><span>Before</span><span class="cnt">31 of 20,155</span></div>
+                    <div class="track"><span class="bar k-before" style="--w: 0.7690"></span><span class="bval">1.54</span></div>
+                  </div>
+                  <div class="brow" data-tip="After (arnika f4cf9ba, 121.6 h): 4 of 14,595 PPK rotations failed from a race condition, 0.27 per 1,000. All 4 were in intervals where alice was the backup.">
+                    <div class="rl"><span>After</span><span class="cnt">4 of 14,595</span></div>
+                    <div class="track"><span class="bar k-after" style="--w: 0.1370"></span><span class="bval">0.27</span></div>
+                  </div>
+                  <div class="axis" aria-hidden="true"><span style="--x: 0%">0</span><span style="--x: 50%">1</span><span style="--x: 100%">2</span></div>
                 </div>
-                <div class="axis" aria-hidden="true"><span style="--x: 0%">0</span><span style="--x: 50%">1</span><span style="--x: 100%">2</span></div>
-              </div>
-              <div class="smult" role="group" aria-labelledby="f51-c1">
-                <h4 id="f51-c1">Fail-closed invalidation (C1)</h4>
-                <p class="psub">Not part of the fixed comparison. In each, a backup interval of the node alice ended with a random PPK, and her next IKE_AUTH failed once.</p>
-                <div class="brow" data-tip="Before (arnika 3a8cc13, 168 h): none of 20,155 PPK rotations failed after a fail-closed invalidation.">
-                  <div class="rl"><span>Before</span><span class="cnt">0 of 20,155</span></div>
-                  <div class="track"><span class="bar k-before" style="--w: 0"></span><span class="bval">0</span></div>
+                <div class="smult" role="group" aria-labelledby="f51-c1">
+                  <h4 id="f51-c1">Fail-closed invalidation (C1)</h4>
+                  <p class="psub">Not part of the fixed comparison. In each, a backup interval of the node alice ended with a random PPK, and her next IKE_AUTH failed once.</p>
+                  <div class="brow" data-tip="Before (arnika 3a8cc13, 168 h): none of 20,155 PPK rotations failed after a fail-closed invalidation.">
+                    <div class="rl"><span>Before</span><span class="cnt">0 of 20,155</span></div>
+                    <div class="track"><span class="bar k-before" style="--w: 0"></span><span class="bval">0</span></div>
+                  </div>
+                  <div class="brow" data-tip="After (arnika f4cf9ba, 121.6 h): 1,844 of 14,595 PPK rotations failed after a fail-closed invalidation, 126 per 1,000. All were in intervals where alice was the backup.">
+                    <div class="rl"><span>After</span><span class="cnt">1,844 of 14,595</span></div>
+                    <div class="track"><span class="bar k-after" style="--w: 0.8423"></span><span class="bval">126</span></div>
+                  </div>
+                  <div class="axis" aria-hidden="true"><span style="--x: 0%">0</span><span style="--x: 33.333%">50</span><span style="--x: 66.667%">100</span><span style="--x: 100%">150</span></div>
                 </div>
-                <div class="brow" data-tip="After (arnika f4cf9ba, 121.6 h): 1,844 of 14,595 PPK rotations failed after a fail-closed invalidation, 126 per 1,000. All were in intervals where alice was the backup.">
-                  <div class="rl"><span>After</span><span class="cnt">1,844 of 14,595</span></div>
-                  <div class="track"><span class="bar k-after" style="--w: 0.8423"></span><span class="bval">126</span></div>
+              </div>
+              <p class="scale-note">The two panels use different scales.</p>
+              <details class="tview">
+                <summary>Table view</summary>
+                <div class="twrap">
+                  <table>
+                    <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">arnika</th><td><span class="id">3a8cc13</span> (main)</td><td><span class="id">f4cf9ba</span> (PR #51 as of 24 Sep 2026)</td></tr>
+                      <tr><th scope="row">PQC input to arnika</th><td>a PQC key file</td><td>arnika's own PQC (HPKE, PR #51)</td></tr>
+                      <tr><th scope="row">Window (UTC)</th><td>25 Sep 10:55 to 2 Oct 10:55</td><td>3 Oct 07:04 to 8 Oct 08:42</td></tr>
+                      <tr><th scope="row">Hours in the comparison</th><td>168</td><td>121.6 (the next 46.4 excluded, reported separately)</td></tr>
+                      <tr><th scope="row">PPK rotations</th><td>20,155</td><td>14,595</td></tr>
+                      <tr><th scope="row">Race condition (C3)</th><td>31 (1.54 per 1,000)</td><td>4 (0.27 per 1,000)</td></tr>
+                      <tr><th scope="row">C3 by alice's role: primary / backup</th><td>31 / 0</td><td>0 / 4</td></tr>
+                      <tr><th scope="row">Fail-closed invalidation (C1)</th><td>0</td><td>1,844 (126.3 per 1,000)</td></tr>
+                      <tr><th scope="row">Input divergence (C4)</th><td>12 (0.60 per 1,000)</td><td>0</td></tr>
+                      <tr><th scope="row">C2, C5, unclassified</th><td>0</td><td>0</td></tr>
+                      <tr><th scope="row">All failures</th><td>43 (2.13 per 1,000)</td><td>1,848 (126.6 per 1,000)</td></tr>
+                    </tbody>
+                  </table>
                 </div>
-                <div class="axis" aria-hidden="true"><span style="--x: 0%">0</span><span style="--x: 33.333%">50</span><span style="--x: 66.667%">100</span><span style="--x: 100%">150</span></div>
-              </div>
+                <p class="tnote">Only the C3 total was compared under a test fixed before the runs; every other row is descriptive.</p>
+              </details>
+              <figcaption>
+                <p>Counted from the two IPsec nodes' logs with the published script. Only the arnika commit and its PQC input changed between the arms, as fixed before the runs. The after arm also ran for 168&nbsp;h; its last 46.4&nbsp;h, from the start of an interval-number mismatch between the nodes, are excluded under the rule fixed before the runs and reported separately.</p>
+                <p>Race conditions became rarer: all 31 before were in intervals where alice was the primary, and the 4 after in intervals where she was the backup (tests by role were not fixed beforehand). 1,844 rotations failed after a fail-closed invalidation that the earlier code could not produce; such invalidations grew as the offset between the two nodes' interval boundaries widened from −30&nbsp;ms to −15&nbsp;s. The numbers were posted on the pull request on 12 October 2026. The container logs, which carry credential IDs and host identities, are withheld.</p>
+              </figcaption>
+              <p class="fsrc">Source: the <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/main/docs/measurements/2026-10-ppk-before-after">measurement report</a> and its <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/blob/main/docs/measurements/2026-10-ppk-before-after/compare_A_primary_vs_B_instep_C3.txt">fixed comparison</a>.</p>
+            </figure>
+          </div>
+        </li>
+        <li id="w-testbed" data-areas="testbed">
+          <div class="tile-head">
+            <div>
+              <h3>The public PQC + QKD testbed</h3>
+              <p class="gist">WireGuard with Rosenpass and strongSwan IKEv2 with ML-KEM-768, keyed through arnika. The QKD layer is simulated.</p>
             </div>
-            <p class="scale-note">The two panels use different scales.</p>
-            <details class="tview">
-              <summary>Table view</summary>
-              <div class="twrap">
-                <table>
-                  <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">arnika</th><td><span class="id">3a8cc13</span> (main)</td><td><span class="id">f4cf9ba</span> (PR #51 as of 24 Sep 2026)</td></tr>
-                    <tr><th scope="row">PQC input to arnika</th><td>a PQC key file</td><td>arnika's own PQC (HPKE, PR #51)</td></tr>
-                    <tr><th scope="row">Window (UTC)</th><td>25 Sep 10:55 to 2 Oct 10:55</td><td>3 Oct 07:04 to 8 Oct 08:42</td></tr>
-                    <tr><th scope="row">Hours in the comparison</th><td>168</td><td>121.6 (the next 46.4 excluded, reported separately)</td></tr>
-                    <tr><th scope="row">PPK rotations</th><td>20,155</td><td>14,595</td></tr>
-                    <tr><th scope="row">Race condition (C3)</th><td>31 (1.54 per 1,000)</td><td>4 (0.27 per 1,000)</td></tr>
-                    <tr><th scope="row">C3 by alice's role: primary / backup</th><td>31 / 0</td><td>0 / 4</td></tr>
-                    <tr><th scope="row">Fail-closed invalidation (C1)</th><td>0</td><td>1,844 (126.3 per 1,000)</td></tr>
-                    <tr><th scope="row">Input divergence (C4)</th><td>12 (0.60 per 1,000)</td><td>0</td></tr>
-                    <tr><th scope="row">C2, C5, unclassified</th><td>0</td><td>0</td></tr>
-                    <tr><th scope="row">All failures</th><td>43 (2.13 per 1,000)</td><td>1,848 (126.6 per 1,000)</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="tnote">Only the C3 total was compared under a test fixed before the runs; every other row is descriptive.</p>
-            </details>
-            <figcaption>
-              <p>Counted from the two IPsec nodes' logs with the published script. Only the arnika commit and its PQC input changed between the arms, as fixed before the runs. The after arm also ran for 168&nbsp;h; its last 46.4&nbsp;h, from the start of an interval-number mismatch between the nodes, are excluded under the rule fixed before the runs and reported separately.</p>
-              <p>Race conditions became rarer: all 31 before were in intervals where alice was the primary, and the 4 after in intervals where she was the backup (tests by role were not fixed beforehand). 1,844 rotations failed after a fail-closed invalidation that the earlier code could not produce; such invalidations grew as the offset between the two nodes' interval boundaries widened from −30&nbsp;ms to −15&nbsp;s. The numbers were posted on the pull request on 12 October 2026. The container logs, which carry credential IDs and host identities, are withheld.</p>
-            </figcaption>
-            <p class="fsrc">Source: the <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/main/docs/measurements/2026-10-ppk-before-after">measurement report</a> and its <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/blob/main/docs/measurements/2026-10-ppk-before-after/compare_A_primary_vs_B_instep_C3.txt">fixed comparison</a>.</p>
-          </figure>
-        </li>
-        <li>
-          <div>
-            <h3>The public PQC + QKD testbed</h3>
-            <p>WireGuard with Rosenpass, and strongSwan IKEv2 with ML-KEM-768 and a post-quantum preshared key, with keys from arnika. Own code under Apache-2.0; NOTICE lists the submodules&rsquo; licences.</p>
-            <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/">Live testbed</a><a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork">Source</a></p>
+            <div class="ev"><span class="tag run">running</span><span class="tag sim">QKD simulated</span></div>
           </div>
-          <div class="ev"><span class="tag run">running</span><span class="tag sim">QKD simulated</span></div>
-        </li>
-        <li>
-          <div>
-            <h3>Protocol Lab</h3>
-            <p>Trusted-node QKD key relay, simulated in the browser over five networks described in four journal papers and a preprint: Cambridge, SECOQC Vienna, the Tokyo QKD Network, MadQCI and Thuringia. Each tick plays back in order, so a key can be watched crossing each hop under that hop&rsquo;s pad and appearing in the clear only at the trusted node that relays it. Reported values and model values sit in separate columns, with the source and licence of each network.</p>
-            <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/protocol-lab">Open Protocol Lab</a></p>
+          <div class="tile-body" id="w-testbed-body">
+              <p>WireGuard with Rosenpass, and strongSwan IKEv2 with ML-KEM-768 and a post-quantum preshared key, with keys from arnika. Own code under Apache-2.0; NOTICE lists the submodules&rsquo; licences.</p>
+              <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/">Live testbed</a><a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork">Source</a></p>
           </div>
-          <div class="ev"><span class="tag sim">simulated</span></div>
-          <figure class="evfig" aria-labelledby="fpl-title">
-            <div class="fhead">
-              <div>
-                <p class="ftitle" id="fpl-title">A key relayed round a link outage in the Cambridge quantum network</p>
-                <p class="fsub">Protocol Lab, recorded in a browser with the page&rsquo;s WebM export. 20 seconds, no sound.</p>
-              </div>
-              <div class="ftags"><span class="tag sim">simulated</span></div>
+        </li>
+        <li id="w-protocol-lab" data-areas="testbed">
+          <div class="tile-head">
+            <div>
+              <h3>Protocol Lab</h3>
+              <p class="gist">Trusted-node QKD key relay over five published networks, simulated in the browser.</p>
             </div>
-            <video controls preload="metadata" playsinline width="1040" height="694" aria-describedby="fpl-cap">
-              <source src="media/protocol-lab-20261106-062357Z.webm#t=0.5" type='video/webm; codecs="vp9"'>
-              <a href="https://pqc-qkd-hybrid.daemons.jp/protocol-lab">Open Protocol Lab</a>
-            </video>
-            <figcaption id="fpl-cap">A key is requested from TREL to CAPE and first crosses the direct link. When the CAPE&ndash;TREL link goes down (red dashes), the route moves round the ring through ENGI: the key crosses each hop under that hop&rsquo;s one-time pad and is in the clear only at ENGI, the trusted node that relays it (amber). When the link is restored, the route returns. Link lengths, losses and rates follow Dynes et al., <i>npj Quantum Information</i> 5, 101 (2019), <a href="https://doi.org/10.1038/s41534-019-0221-4">doi:10.1038/s41534-019-0221-4</a>, licensed CC&nbsp;BY&nbsp;4.0. The drawing is this project&rsquo;s layout, the request rate is set on the page, and the timing is simulated: the time a key takes on screen is not a latency.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <div>
-            <h3>QKD protocols compared</h3>
-            <p>One idealised round of BB84, BBM92 or MDI-QKD at a time, and the three protocols&rsquo; asymptotic key-rate curves against fibre length from the cited papers&rsquo; formulas, next to published results with their conditions. A model, not a measurement, not a finite-key bound and not a ranking of protocols or products.</p>
-            <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/qkd-protocols">Open QKD protocols</a></p>
+            <div class="ev"><span class="tag sim">simulated</span></div>
           </div>
-          <div class="ev"><span class="tag sim">simulated</span></div>
-        </li>
-        <li>
-          <div>
-            <h3>Post-quantum PKI, TLS and OpenPGP, in the browser</h3>
-            <p>Four lab pages on the testbed. <code>/pki</code> makes and checks certificate chains signed with ML-DSA (RFC&nbsp;9881) or one of RFC&nbsp;10073&rsquo;s 18 composites; <code>/tls</code> runs a TLS&nbsp;1.3 handshake over RFC&nbsp;10024&rsquo;s hybrids, step by step; <code>/ca</code> runs a three-tier CA with revocation lists, CMP with ML-KEM, ACME, a PKCS#11&nbsp;3.2 token model and Merkle Tree Certificates (an Internet-Draft). <code>/pgp</code> encrypts and signs with RFC&nbsp;9980&rsquo;s composites and reads another tool&rsquo;s armor. The pages reproduce the standards&rsquo; own examples where they publish them, and pass every case of Project Wycheproof&rsquo;s files for ML-DSA, ML-KEM, the composites&rsquo; traditional halves and TLS key shares. In CI, independent implementations check what the pages make, and for several the pages check theirs in turn: OpenSSL, Bouncy Castle, Go, Pebble, lego, Kryoptic and the PLANTS working group&rsquo;s demo. The pages also compare their ML-DSA and ML-KEM with the browser&rsquo;s own (Chrome&nbsp;155 and later).</p>
-            <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/pki">Open the PKI lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/tls">TLS lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/ca">CA lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/pgp">OpenPGP lab</a></p>
-          </div>
-          <div class="ev"><span class="tag">official vectors</span><span class="tag">two implementations agree</span><span class="tag sim">simulated</span></div>
-        </li>
-        <li>
-          <div>
-            <h3>QSH: quantum-safe building blocks that run in your browser</h3>
-            <p>A second public demo, open source under Apache-2.0. A hybrid ML-KEM-768 + X25519 key exchange, ML-DSA-65 signatures, garbled-circuit MPC and CKKS homomorphic encryption run in the visitor&rsquo;s browser; the BB84 channel is simulated. On its validations page, the ML-KEM-768 library runs NIST&rsquo;s ACVP cases, and the IKEv2 key derivation (RFC 7296) is checked against NIST CAVP vectors. The RFC 9370 and RFC 8784 layers have no official vectors and are computed from the RFCs. The same page checks the demo&rsquo;s own CycloneDX&nbsp;1.7 CBOM against its schema and reads each algorithm against the transition dates in NIST IR 8547 (final, October 2026), year by year from 2026 to 2037. It also builds C2PA&nbsp;2.5 manifests signed with ML-DSA-65 in the visitor&rsquo;s tab; the C2PA SDK&rsquo;s own command-line tool, c2patool&nbsp;0.29.0, reads the same manifests signed with Ed25519 as valid, and does not yet read ML-DSA claim signatures.</p>
-            <p class="links"><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/validations">Validations page</a><a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid">Repository</a><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/feeds/regulatory-clock.atom">Regulatory clock feed (Atom, CC0)</a></p>
-          </div>
-          <div class="ev"><span class="tag">official vectors</span><span class="tag">computed from the spec</span><span class="tag sim">simulated</span></div>
-          <figure class="evfig" aria-labelledby="fqsh-title">
-            <div class="fhead">
-              <div>
-                <p class="ftitle" id="fqsh-title">The first stages of one cross-bank AML run</p>
-                <p class="fsub">QSH&rsquo;s E2E orchestration page, run from the public demo in a headless browser on 25 November 2026 and recorded in real time. 30 seconds, no sound.</p>
+          <div class="tile-body" id="w-protocol-lab-body">
+              <p>Trusted-node QKD key relay, simulated in the browser over five networks described in four journal papers and a preprint: Cambridge, SECOQC Vienna, the Tokyo QKD Network, MadQCI and Thuringia. Each tick plays back in order, so a key can be watched crossing each hop under that hop&rsquo;s pad and appearing in the clear only at the trusted node that relays it. Reported values and model values sit in separate columns, with the source and licence of each network.</p>
+              <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/protocol-lab">Open Protocol Lab</a></p>
+            <figure class="evfig" aria-labelledby="fpl-title">
+              <div class="fhead">
+                <div>
+                  <p class="ftitle" id="fpl-title">A key relayed round a link outage in the Cambridge quantum network</p>
+                  <p class="fsub">Protocol Lab, recorded in a browser with the page&rsquo;s WebM export. 20 seconds, no sound.</p>
+                </div>
+                <div class="ftags"><span class="tag sim">simulated</span></div>
               </div>
-              <div class="ftags"><span class="tag sim">simulated</span></div>
+              <video controls preload="none" playsinline width="1040" height="694" poster="media/protocol-lab-20261106-062357Z-poster.jpg" aria-describedby="fpl-cap">
+                <source src="media/protocol-lab-20261106-062357Z.webm#t=0.5" type='video/webm; codecs="vp9"'>
+                <a href="https://pqc-qkd-hybrid.daemons.jp/protocol-lab">Open Protocol Lab</a>
+              </video>
+              <figcaption id="fpl-cap">A key is requested from TREL to CAPE and first crosses the direct link. When the CAPE&ndash;TREL link goes down (red dashes), the route moves round the ring through ENGI: the key crosses each hop under that hop&rsquo;s one-time pad and is in the clear only at ENGI, the trusted node that relays it (amber). When the link is restored, the route returns. Link lengths, losses and rates follow Dynes et al., <i>npj Quantum Information</i> 5, 101 (2019), <a href="https://doi.org/10.1038/s41534-019-0221-4">doi:10.1038/s41534-019-0221-4</a>, licensed CC&nbsp;BY&nbsp;4.0. The drawing is this project&rsquo;s layout, the request rate is set on the page, and the timing is simulated: the time a key takes on screen is not a latency.</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li id="w-qkd-protocols" data-areas="testbed">
+          <div class="tile-head">
+            <div>
+              <h3>QKD protocols compared</h3>
+              <p class="gist">BB84, BBM92 and MDI-QKD one idealised round at a time, with the cited papers&rsquo; asymptotic key-rate curves.</p>
             </div>
-            <video controls preload="metadata" playsinline width="1040" height="650" poster="media/qsh-orchestration-20261125-poster.jpg" aria-describedby="fqsh-cap">
-              <source src="media/qsh-orchestration-20261125.webm#t=0.5" type='video/webm; codecs="vp9"'>
-              <a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/orchestration">Open the E2E orchestration page</a>
-            </video>
-            <figcaption id="fqsh-cap">Bank A and Bank B are notional parties in one browser tab. The handshake (ML-KEM-768 + X25519), the private set intersection and the MPC stages run in the browser; the BB84 decoy-state channel is simulated, and no quantum hardware is involved. The clip shows the first stages of a run that took about 80 seconds in full.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <div>
-            <h3>A verifier for post-quantum certificates, merged at the IETF Hackathon</h3>
-            <p>At the IETF 127 Hackathon (November 2026, remote), a provider for the PQC certificates project, which checks whether post-quantum X.509 certificates made with different libraries work together: an R5 verifier in JavaScript on @noble/post-quantum and 54 test files (ML-DSA, ML-KEM and SLH-DSA certificates and keys). The files pass the project&rsquo;s OpenSSL CI, and <span class="id">openssl verify -x509_strict</span> and pkilint (run locally) report no errors or warnings; at the 14 November master, 748 of the verifier&rsquo;s 752 rows over the other producers&rsquo; R5 zips agree with the other verifiers&rsquo; majority. Two more pull requests were also merged: one adds a pkilint column for all R5 certificates to the automated results, and one adds the verifier&rsquo;s result for a further producer&rsquo;s R5 zip. Test tooling, not a validated cryptographic module.</p>
-            <p class="links"><a href="https://github.com/IETF-Hackathon/pqc-certificates/tree/master/providers/noble-post-quantum">Provider</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/342">PR #342</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/350">PR #350</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/353">PR #353</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/361">PR #361</a></p>
+            <div class="ev"><span class="tag sim">simulated</span></div>
           </div>
-          <div class="ev"><span class="tag merged">merged upstream</span></div>
-        </li>
-        <li>
-          <div>
-            <h3>Merged work in quantum computing software</h3>
-            <p>Through unitaryHACK 2026: three merged pull requests (two in NVIDIA CUDA-Q, one in QuEST) and two bounties, $200 in total. CUDA-Q #4693 adds unitary synthesis for 3- to 5-qubit custom operations; QuEST #783 is a GPU optimization.</p>
-            <p class="links"><a href="https://github.com/NVIDIA/cuda-quantum/pull/4693">CUDA-Q #4693</a><a href="https://github.com/NVIDIA/cuda-quantum/pull/4751">CUDA-Q #4751</a><a href="https://github.com/QuEST-Kit/QuEST/pull/783">QuEST #783</a><a href="https://unitaryhack.dev/hackers/thedaemon-wizard/">unitaryHACK profile</a></p>
+          <div class="tile-body" id="w-qkd-protocols-body">
+              <p>One idealised round of BB84, BBM92 or MDI-QKD at a time, and the three protocols&rsquo; asymptotic key-rate curves against fibre length from the cited papers&rsquo; formulas, next to published results with their conditions. A model, not a measurement, not a finite-key bound and not a ranking of protocols or products.</p>
+              <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/qkd-protocols">Open QKD protocols</a></p>
           </div>
-          <div class="ev"><span class="tag merged">merged upstream</span></div>
         </li>
-        <li>
-          <div>
-            <h3>A classical baseline for quantum-assisted PINNs</h3>
-            <p>Submission to the WISER Summer Program 2026 BQP Challenge (finalist). Quantum-assisted physics-informed neural networks against parameter-matched classical networks, 10 seeds each: no statistically significant difference in the two headline cases (Wilcoxon p&nbsp;=&nbsp;0.32 and 0.11). Report, code and results are public under MIT.</p>
-            <p class="links"><a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge">Repository</a><a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge/blob/main/results/analysis/significance/headline.csv">Significance table</a></p>
-          </div>
-          <div class="ev"><span class="tag base">classical baseline</span><span class="tag sim">simulated</span></div>
-          <figure class="evfig" aria-labelledby="fq-title">
-            <div class="fhead">
-              <div>
-                <p class="ftitle" id="fq-title">Error difference: parameter-matched classical network minus quantum-assisted network</p>
-                <p class="fsub">Relative L2 error on <i>u</i>, 10 seeds per arm. Dot: mean of the paired differences. Line: 95% paired bootstrap interval.</p>
-              </div>
-              <div class="ftags"><span class="tag base">classical baseline</span><span class="tag sim">simulated</span></div>
+        <li id="w-pki-tls-pgp" data-areas="pki">
+          <div class="tile-head">
+            <div>
+              <h3>Post-quantum PKI, TLS and OpenPGP, in the browser</h3>
+              <p class="gist">Four lab pages held to the standards&rsquo; own examples, and checked in CI by independent implementations.</p>
             </div>
-            <div class="forest">
-              <div class="frow" data-tip="Burgers: classical 0.184 against quantum-assisted 0.156. Mean paired difference +0.029, 95% interval −0.026 to 0.080, Wilcoxon p = 0.32, 10 seeds each.">
-                <div class="rl"><span>Burgers</span><span class="cnt">+0.029 (−0.026 to 0.080), p&nbsp;=&nbsp;0.32</span></div>
-                <div class="ftrack"><span class="zero" style="--z: 33.333%"></span><span class="ci" style="--a: 16.10%; --b: 86.83%"></span><span class="pt" style="--x: 52.49%"></span></div>
-              </div>
-              <div class="frow" data-tip="Lid-driven cavity at Re = 10: classical 0.161 against quantum-assisted 0.134. Mean paired difference +0.027, 95% interval −0.00004 to 0.052, Wilcoxon p = 0.11, 10 seeds each.">
-                <div class="rl"><span>Lid-driven cavity, Re&nbsp;=&nbsp;10</span><span class="cnt">+0.027 (−0.00004 to 0.052), p&nbsp;=&nbsp;0.11</span></div>
-                <div class="ftrack"><span class="zero" style="--z: 33.333%"></span><span class="ci" style="--a: 33.31%; --b: 67.84%"></span><span class="pt" style="--x: 51.12%"></span></div>
-              </div>
-              <div class="axis" aria-hidden="true"><span style="--x: 0%">−0.05</span><span style="--x: 33.333%">0</span><span style="--x: 66.667%">0.05</span><span style="--x: 100%">0.10</span></div>
-              <div class="fdir" aria-hidden="true"><span>← classical lower error</span><span>quantum-assisted lower error →</span></div>
+            <div class="ev"><span class="tag">official vectors</span><span class="tag">two implementations agree</span><span class="tag sim">simulated</span></div>
+          </div>
+          <div class="tile-body" id="w-pki-tls-pgp-body">
+              <p>Four lab pages on the testbed. <code>/pki</code> makes and checks certificate chains signed with ML-DSA (RFC&nbsp;9881) or one of RFC&nbsp;10073&rsquo;s 18 composites; <code>/tls</code> runs a TLS&nbsp;1.3 handshake over RFC&nbsp;10024&rsquo;s hybrids, step by step; <code>/ca</code> runs a three-tier CA with revocation lists, CMP with ML-KEM, ACME, a PKCS#11&nbsp;3.2 token model and Merkle Tree Certificates (an Internet-Draft). <code>/pgp</code> encrypts and signs with RFC&nbsp;9980&rsquo;s composites and reads another tool&rsquo;s armor. The pages reproduce the standards&rsquo; own examples where they publish them, and pass every case of Project Wycheproof&rsquo;s files for ML-DSA, ML-KEM, the composites&rsquo; traditional halves and TLS key shares. In CI, independent implementations check what the pages make, and for several the pages check theirs in turn: OpenSSL, Bouncy Castle, Go, Pebble, lego, Kryoptic and the PLANTS working group&rsquo;s demo. The pages also compare their ML-DSA and ML-KEM with the browser&rsquo;s own (Chrome&nbsp;155 and later).</p>
+              <p class="links"><a href="https://pqc-qkd-hybrid.daemons.jp/pki">Open the PKI lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/tls">TLS lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/ca">CA lab</a><a href="https://pqc-qkd-hybrid.daemons.jp/pgp">OpenPGP lab</a></p>
+          </div>
+        </li>
+        <li id="w-qsh" data-areas="qsh">
+          <div class="tile-head">
+            <div>
+              <h3>QSH: quantum-safe building blocks that run in your browser</h3>
+              <p class="gist">Hybrid ML-KEM-768 + X25519, ML-DSA-65, MPC and CKKS in the visitor&rsquo;s browser, with official vectors on its validations page.</p>
             </div>
-            <details class="tview">
-              <summary>Table view</summary>
-              <div class="twrap">
-                <table>
-                  <thead><tr><th scope="col">Relative L2 error on <i>u</i></th><th scope="col">Burgers</th><th scope="col">Cavity, Re&nbsp;=&nbsp;10</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Classical, parameter-matched</th><td>0.184</td><td>0.161</td></tr>
-                    <tr><th scope="row">Quantum-assisted</th><td>0.156</td><td>0.134</td></tr>
-                    <tr><th scope="row">Mean paired difference (from unrounded values)</th><td>+0.029</td><td>+0.027</td></tr>
-                    <tr><th scope="row">95% interval</th><td>−0.026 to 0.080</td><td>−0.00004 to 0.052</td></tr>
-                    <tr><th scope="row">Wilcoxon p</th><td>0.32</td><td>0.11</td></tr>
-                    <tr><th scope="row">Seeds per arm</th><td>10</td><td>10</td></tr>
-                  </tbody>
-                </table>
+            <div class="ev"><span class="tag">official vectors</span><span class="tag">computed from the spec</span><span class="tag sim">simulated</span></div>
+          </div>
+          <div class="tile-body" id="w-qsh-body">
+              <p>A second public demo, open source under Apache-2.0. A hybrid ML-KEM-768 + X25519 key exchange, ML-DSA-65 signatures, garbled-circuit MPC and CKKS homomorphic encryption run in the visitor&rsquo;s browser; the BB84 channel is simulated. On its validations page, the ML-KEM-768 library runs NIST&rsquo;s ACVP cases, and the IKEv2 key derivation (RFC 7296) is checked against NIST CAVP vectors. The RFC 9370 and RFC 8784 layers have no official vectors and are computed from the RFCs. The same page checks the demo&rsquo;s own CycloneDX&nbsp;1.7 CBOM against its schema and reads each algorithm against the transition dates in NIST IR 8547 (final, October 2026), year by year from 2026 to 2037. It also builds C2PA&nbsp;2.5 manifests signed with ML-DSA-65 in the visitor&rsquo;s tab; the C2PA SDK&rsquo;s own command-line tool, c2patool&nbsp;0.29.0, reads the same manifests signed with Ed25519 as valid, and does not yet read ML-DSA claim signatures.</p>
+              <p class="links"><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/validations">Validations page</a><a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid">Repository</a><a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/feeds/regulatory-clock.atom">Regulatory clock feed (Atom, CC0)</a></p>
+            <figure class="evfig" aria-labelledby="fqsh-title">
+              <div class="fhead">
+                <div>
+                  <p class="ftitle" id="fqsh-title">The first stages of one cross-bank AML run</p>
+                  <p class="fsub">QSH&rsquo;s E2E orchestration page, run from the public demo in a headless browser on 25 November 2026 and recorded in real time. 30 seconds, no sound.</p>
+                </div>
+                <div class="ftags"><span class="tag sim">simulated</span></div>
               </div>
-            </details>
-            <figcaption>Right of zero means that the quantum-assisted network (about 670 parameters) had a lower mean error than a classical network with the same parameter budget. Both intervals include zero (the cavity's only just), and neither Wilcoxon test reaches p&nbsp;&lt;&nbsp;0.05. A 6.7k-parameter classical PINN does better on Burgers (0.095 against 0.156). In the cavity at Re&nbsp;=&nbsp;100, the matched classical network wins from a cold start (0.39 against 0.86), and the quantum-assisted network wins when both are warm-started from Re&nbsp;=&nbsp;10 (0.19 against 0.25). The quantum layer ran only in statevector simulation; no quantum hardware was used.</figcaption>
-            <p class="fsrc">Source: the <a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge/blob/main/results/analysis/significance/headline.csv">significance table</a> and the <a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge">README</a> of the repository.</p>
-          </figure>
+              <video class="w650" controls preload="none" playsinline width="1040" height="650" poster="media/qsh-orchestration-20261125-poster.jpg" aria-describedby="fqsh-cap">
+                <source src="media/qsh-orchestration-20261125.webm#t=0.5" type='video/webm; codecs="vp9"'>
+                <a href="https://qsmpc-qkd-qhe-ai-hybrid.daemons.jp/orchestration">Open the E2E orchestration page</a>
+              </video>
+              <figcaption id="fqsh-cap">Bank A and Bank B are notional parties in one browser tab. The handshake (ML-KEM-768 + X25519), the private set intersection and the MPC stages run in the browser; the BB84 decoy-state channel is simulated, and no quantum hardware is involved. The clip shows the first stages of a run that took about 80 seconds in full.</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li id="w-ietf-verifier" data-areas="pki upstream">
+          <div class="tile-head">
+            <div>
+              <h3>A verifier for post-quantum certificates, merged at the IETF Hackathon</h3>
+              <p class="gist">A JavaScript R5 verifier and 54 test files, merged into the PQC certificates project at IETF 127.</p>
+            </div>
+            <div class="ev"><span class="tag merged">merged upstream</span></div>
+          </div>
+          <div class="tile-body" id="w-ietf-verifier-body">
+              <p>At the IETF 127 Hackathon (November 2026, remote), a provider for the PQC certificates project, which checks whether post-quantum X.509 certificates made with different libraries work together: an R5 verifier in JavaScript on @noble/post-quantum and 54 test files (ML-DSA, ML-KEM and SLH-DSA certificates and keys). The files pass the project&rsquo;s OpenSSL CI, and <span class="id">openssl verify -x509_strict</span> and pkilint (run locally) report no errors or warnings; at the 14 November master, 748 of the verifier&rsquo;s 752 rows over the other producers&rsquo; R5 zips agree with the other verifiers&rsquo; majority. Two more pull requests were also merged: one adds a pkilint column for all R5 certificates to the automated results, and one adds the verifier&rsquo;s result for a further producer&rsquo;s R5 zip. Test tooling, not a validated cryptographic module.</p>
+              <p class="links"><a href="https://github.com/IETF-Hackathon/pqc-certificates/tree/master/providers/noble-post-quantum">Provider</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/342">PR #342</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/350">PR #350</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/353">PR #353</a><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/361">PR #361</a></p>
+          </div>
+        </li>
+        <li id="w-quantum-software" data-areas="qc upstream">
+          <div class="tile-head">
+            <div>
+              <h3>Merged work in quantum computing software</h3>
+              <p class="gist">Three pull requests merged through unitaryHACK 2026: two in NVIDIA CUDA-Q, one in QuEST.</p>
+            </div>
+            <div class="ev"><span class="tag merged">merged upstream</span></div>
+          </div>
+          <div class="tile-body" id="w-quantum-software-body">
+              <p>Through unitaryHACK 2026: three merged pull requests (two in NVIDIA CUDA-Q, one in QuEST) and two bounties, $200 in total. CUDA-Q #4693 adds unitary synthesis for 3- to 5-qubit custom operations; QuEST #783 is a GPU optimization.</p>
+              <p class="links"><a href="https://github.com/NVIDIA/cuda-quantum/pull/4693">CUDA-Q #4693</a><a href="https://github.com/NVIDIA/cuda-quantum/pull/4751">CUDA-Q #4751</a><a href="https://github.com/QuEST-Kit/QuEST/pull/783">QuEST #783</a><a href="https://unitaryhack.dev/hackers/thedaemon-wizard/">unitaryHACK profile</a></p>
+          </div>
+        </li>
+        <li id="w-pinn-baseline" data-areas="qc">
+          <div class="tile-head">
+            <div>
+              <h3>A classical baseline for quantum-assisted PINNs</h3>
+              <p class="gist">Quantum-assisted PINNs against parameter-matched classical networks, 10 seeds each: no significant difference in the two headline cases.</p>
+            </div>
+            <div class="ev"><span class="tag base">classical baseline</span><span class="tag sim">simulated</span></div>
+          </div>
+          <div class="tile-body" id="w-pinn-baseline-body">
+              <p>Submission to the WISER Summer Program 2026 BQP Challenge (finalist). Quantum-assisted physics-informed neural networks against parameter-matched classical networks, 10 seeds each: no statistically significant difference in the two headline cases (Wilcoxon p&nbsp;=&nbsp;0.32 and 0.11). Report, code and results are public under MIT.</p>
+              <p class="links"><a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge">Repository</a><a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge/blob/main/results/analysis/significance/headline.csv">Significance table</a></p>
+            <figure class="evfig" aria-labelledby="fq-title">
+              <div class="fhead">
+                <div>
+                  <p class="ftitle" id="fq-title">Error difference: parameter-matched classical network minus quantum-assisted network</p>
+                  <p class="fsub">Relative L2 error on <i>u</i>, 10 seeds per arm. Dot: mean of the paired differences. Line: 95% paired bootstrap interval.</p>
+                </div>
+                <div class="ftags"><span class="tag base">classical baseline</span><span class="tag sim">simulated</span></div>
+              </div>
+              <div class="forest">
+                <div class="frow" data-tip="Burgers: classical 0.184 against quantum-assisted 0.156. Mean paired difference +0.029, 95% interval −0.026 to 0.080, Wilcoxon p = 0.32, 10 seeds each.">
+                  <div class="rl"><span>Burgers</span><span class="cnt">+0.029 (−0.026 to 0.080), p&nbsp;=&nbsp;0.32</span></div>
+                  <div class="ftrack"><span class="zero" style="--z: 33.333%"></span><span class="ci" style="--a: 16.10%; --b: 86.83%"></span><span class="pt" style="--x: 52.49%"></span></div>
+                </div>
+                <div class="frow" data-tip="Lid-driven cavity at Re = 10: classical 0.161 against quantum-assisted 0.134. Mean paired difference +0.027, 95% interval −0.00004 to 0.052, Wilcoxon p = 0.11, 10 seeds each.">
+                  <div class="rl"><span>Lid-driven cavity, Re&nbsp;=&nbsp;10</span><span class="cnt">+0.027 (−0.00004 to 0.052), p&nbsp;=&nbsp;0.11</span></div>
+                  <div class="ftrack"><span class="zero" style="--z: 33.333%"></span><span class="ci" style="--a: 33.31%; --b: 67.84%"></span><span class="pt" style="--x: 51.12%"></span></div>
+                </div>
+                <div class="axis" aria-hidden="true"><span style="--x: 0%">−0.05</span><span style="--x: 33.333%">0</span><span style="--x: 66.667%">0.05</span><span style="--x: 100%">0.10</span></div>
+                <div class="fdir" aria-hidden="true"><span>← classical lower error</span><span>quantum-assisted lower error →</span></div>
+              </div>
+              <details class="tview">
+                <summary>Table view</summary>
+                <div class="twrap">
+                  <table>
+                    <thead><tr><th scope="col">Relative L2 error on <i>u</i></th><th scope="col">Burgers</th><th scope="col">Cavity, Re&nbsp;=&nbsp;10</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Classical, parameter-matched</th><td>0.184</td><td>0.161</td></tr>
+                      <tr><th scope="row">Quantum-assisted</th><td>0.156</td><td>0.134</td></tr>
+                      <tr><th scope="row">Mean paired difference (from unrounded values)</th><td>+0.029</td><td>+0.027</td></tr>
+                      <tr><th scope="row">95% interval</th><td>−0.026 to 0.080</td><td>−0.00004 to 0.052</td></tr>
+                      <tr><th scope="row">Wilcoxon p</th><td>0.32</td><td>0.11</td></tr>
+                      <tr><th scope="row">Seeds per arm</th><td>10</td><td>10</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+              <figcaption>Right of zero means that the quantum-assisted network (about 670 parameters) had a lower mean error than a classical network with the same parameter budget. Both intervals include zero (the cavity's only just), and neither Wilcoxon test reaches p&nbsp;&lt;&nbsp;0.05. A 6.7k-parameter classical PINN does better on Burgers (0.095 against 0.156). In the cavity at Re&nbsp;=&nbsp;100, the matched classical network wins from a cold start (0.39 against 0.86), and the quantum-assisted network wins when both are warm-started from Re&nbsp;=&nbsp;10 (0.19 against 0.25). The quantum layer ran only in statevector simulation; no quantum hardware was used.</figcaption>
+              <p class="fsrc">Source: the <a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge/blob/main/results/analysis/significance/headline.csv">significance table</a> and the <a href="https://github.com/thedaemon-wizard/QAPINN-BQP-Challenge">README</a> of the repository.</p>
+            </figure>
+          </div>
         </li>
       </ul>
       <p class="muted after-list">The same method is used for quantum sensing and quantum computing benchmarks. Those results will be listed here as they are published.</p>
     </div>
   </section>
 
-  <section id="labels" aria-labelledby="labels-h">
+  <section id="upstream" data-view-id="upstream" aria-labelledby="upstream-h">
     <div class="wrap">
-      <h2 id="labels-h">How each claim is labelled</h2>
+      <h2 id="upstream-h" tabindex="-1">Upstream contributions</h2>
+      <p>Pull requests merged into other projects&rsquo; repositories, newest first. Each links to the pull request, where the change and its review can be read. Pull requests still open are not listed; dates are merge dates in UTC.</p>
+      <div class="twrap">
+        <table class="ledger">
+          <thead><tr><th scope="col">Merged</th><th scope="col">Project</th><th scope="col">Pull request</th></tr></thead>
+          <tbody>
+            <tr class="first-of-project"><td class="d"><time datetime="2026-12-03">3 Dec 2026</time></td><td>Post-Quantum Cryptography Alliance, readiness tracking</td><td><a href="https://github.com/PQCA/wg-readiness-tracking/pull/67">#67 Libreswan: v5.4, with ML-KEM-768 and ML-KEM-1024 (RFC&nbsp;9370)</a></td></tr>
+            <tr><td class="d"><time datetime="2026-12-03">3 Dec 2026</time></td><td>Post-Quantum Cryptography Alliance, readiness tracking</td><td><a href="https://github.com/PQCA/wg-readiness-tracking/pull/68">#68 oqs-provider: 0.12.0</a></td></tr>
+            <tr><td class="d"><time datetime="2026-12-03">3 Dec 2026</time></td><td>Post-Quantum Cryptography Alliance, readiness tracking</td><td><a href="https://github.com/PQCA/wg-readiness-tracking/pull/69">#69 GnuTLS: ML-KEM and ML-DSA (3.8.8 to 3.8.10)</a></td></tr>
+            <tr class="first-of-project"><td class="d"><time datetime="2026-11-17">17 Nov 2026</time></td><td>IETF Hackathon, PQC certificates</td><td><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/361">#361 noble-post-quantum: results for a further producer&rsquo;s R5 zip</a></td></tr>
+            <tr><td class="d"><time datetime="2026-11-16">16 Nov 2026</time></td><td>IETF Hackathon, PQC certificates</td><td><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/353">#353 A pkilint column for all R5 certificates in the automated results</a></td></tr>
+            <tr><td class="d"><time datetime="2026-11-15">15 Nov 2026</time></td><td>IETF Hackathon, PQC certificates</td><td><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/350">#350 noble-post-quantum: results for another producer&rsquo;s R5 zip</a></td></tr>
+            <tr><td class="d"><time datetime="2026-11-14">14 Nov 2026</time></td><td>IETF Hackathon, PQC certificates</td><td><a href="https://github.com/IETF-Hackathon/pqc-certificates/pull/342">#342 The noble-post-quantum provider (JavaScript: ML-DSA, ML-KEM, SLH-DSA)</a></td></tr>
+            <tr class="first-of-project"><td class="d"><time datetime="2026-09-02">2 Sep 2026</time></td><td>arnika</td><td><a href="https://github.com/arnika-project/arnika/pull/49">#49 KMS: keep the observed status code, and make the exhausted loop identifiable</a></td></tr>
+            <tr><td class="d"><time datetime="2026-09-02">2 Sep 2026</time></td><td>arnika</td><td><a href="https://github.com/arnika-project/arnika/pull/44">#44 KMS: do not read a closed response body when the KMS answers non-200</a></td></tr>
+            <tr><td class="d"><time datetime="2026-08-24">24 Aug 2026</time></td><td>arnika</td><td><a href="https://github.com/arnika-project/arnika/pull/42">#42 SetPSK: find the configured peer among several, not only alone</a></td></tr>
+            <tr class="first-of-project"><td class="d"><time datetime="2026-07-02">2 Jul 2026</time></td><td>NVIDIA CUDA-Q</td><td><a href="https://github.com/NVIDIA/cuda-quantum/pull/4751">#4751 Unitary synthesis driven by the dialect-conversion framework</a></td></tr>
+            <tr class="first-of-project"><td class="d"><time datetime="2026-06-22">22 Jun 2026</time></td><td>QuEST</td><td><a href="https://github.com/QuEST-Kit/QuEST/pull/783">#783 Small GPU allocations optimised away for projectors (unitaryHACK 2026)</a></td></tr>
+            <tr class="first-of-project"><td class="d"><time datetime="2026-06-15">15 Jun 2026</time></td><td>NVIDIA CUDA-Q</td><td><a href="https://github.com/NVIDIA/cuda-quantum/pull/4693">#4693 Unitary synthesis for custom operations of three or more qubits (unitaryHACK 2026)</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates" data-view-id="updates" aria-labelledby="updates-h">
+    <div class="wrap">
+      <h2 id="updates-h" tabindex="-1">Updates</h2>
+      <p>What changed on the two public demos, upstream and on this page, newest first. Dates are UTC; each change links to where it can be checked.</p>
+      <ol class="updates">
+        <li>
+          <time datetime="2026-12-04">4 December 2026</time>
+          <ul>
+            <li>This page: one view per part behind a fixed menu, and the live status of the two demos. The items of <a href="#check">What you can check today</a> open from their titles and can be filtered by area, and this list and the <a href="#upstream">upstream contributions</a> were added.</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-12-03">3 December 2026</time>
+          <ul>
+            <li>Testbed: <code>/ca</code> models how quickly relying parties pick up a distrusted CA or a new landmark, under its Merkle Tree Certificates section (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/241">PR #241</a>). Erlang/OTP&nbsp;29 checks <code>/tls</code>&rsquo;s handshake and <code>/ca</code>&rsquo;s ML-DSA hierarchies in CI (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/239">PR #239</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/240">PR #240</a>).</li>
+            <li>Testbed: <code>/pgp</code>, an OpenPGP lab. An RFC&nbsp;9980 message is made, read step by step and broken, and checked in CI against Bouncy Castle 1.87, rPGP and go-crypto (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/219">PR #219</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/221">PR #221</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/229">PR #229</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/234">PR #234</a>).</li>
+            <li>Upstream: three rows merged into the Post-Quantum Cryptography Alliance&rsquo;s readiness tracking (<a href="https://github.com/PQCA/wg-readiness-tracking/pull/67">#67</a>, <a href="https://github.com/PQCA/wg-readiness-tracking/pull/68">#68</a>, <a href="https://github.com/PQCA/wg-readiness-tracking/pull/69">#69</a>).</li>
+            <li>QSH: C2PA&nbsp;2.5 manifests signed with ML-DSA-65 in the browser and read by c2patool, and a regulatory-clock feed (<a href="https://github.com/Quantum-Daemons/QSMPC-QKD-QHE-AI-Hybrid/pull/4">QSH PR #4</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-12-02">2 December 2026</time>
+          <ul>
+            <li>Testbed: <code>/ca</code> adds ACME with ML-DSA account keys, checked in CI with Pebble 2.10.3 and lego 5.8.2 (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/208">PR #208</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/209">PR #209</a>); a model PKCS#11&nbsp;3.2 token for the issuing CA&rsquo;s key, held to Kryoptic 1.5.5 (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/210">PR #210</a>); and a CycloneDX CBOM of what it makes (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/214">PR #214</a>). <code>/pki</code> and <code>/ca</code> pass every case of 34 Project Wycheproof files (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/200">PR #200</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-12-01">1 December 2026</time>
+          <ul>
+            <li>Testbed: Merkle Tree Certificates on <code>/ca</code>, checked with Bouncy Castle and the PLANTS working group&rsquo;s demo (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/198">PR #198</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/199">PR #199</a>), and a published corpus of 72 good and broken post-quantum certificates, CRLs and requests (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/194">PR #194</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-11-30">30 November 2026</time>
+          <ul>
+            <li>Testbed: <code>/tls</code> runs all three of RFC&nbsp;10024&rsquo;s hybrids, checked against OpenSSL (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/185">PR #185</a>); <code>/ca</code> issues an ML-KEM certificate by CMP&rsquo;s indirect method and replays the exchange as a figure (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/181">PR #181</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/182">PR #182</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-11-29">29 November 2026</time>
+          <ul>
+            <li>Testbed: three lab pages. <code>/pki</code> signs with composite ML-DSA (RFC&nbsp;10073, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/168">PR #168</a>), <code>/tls</code> runs a TLS&nbsp;1.3 handshake over X25519MLKEM768 with an ML-DSA certificate (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/170">PR #170</a>), and <code>/ca</code> runs a three-tier CA (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/173">PR #173</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-11-25">25 November 2026</time>
+          <ul>
+            <li>This page: a 30-second recording of QSH&rsquo;s orchestration page, in <a href="#w-qsh">the QSH item</a>.</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-11-20">20 November 2026</time>
+          <ul>
+            <li>Upstream: arnika <a href="https://github.com/arnika-project/arnika/pull/51">PR #51</a>, another contributor&rsquo;s pull request measured here before and after, was merged. The testbed moved to arnika&rsquo;s main after it on 21 November.</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-11-14">14–17 November 2026</time>
+          <ul>
+            <li>IETF 127 Hackathon: four pull requests merged into the PQC certificates project (<a href="#upstream">listed under Upstream</a>).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="labels" data-view-id="labels" aria-labelledby="labels-h">
+    <div class="wrap">
+      <h2 id="labels-h" tabindex="-1">How each claim is labelled</h2>
       <p>Results and reports carry one of these labels per layer, so a reader can see what kind of evidence stands behind each statement.</p>
       <dl class="vocab">
         <dt><span class="tag merged">merged upstream</span></dt>
@@ -656,9 +594,9 @@
     </div>
   </section>
 
-  <section id="not" aria-labelledby="not-h">
+  <section id="not" data-view-id="not" aria-labelledby="not-h">
     <div class="wrap">
-      <h2 id="not-h">What this is not</h2>
+      <h2 id="not-h" tabindex="-1">What this is not</h2>
       <ul class="nots">
         <li>Not a consultancy: no advisory engagements, no meetings as a product, no priority support.</li>
         <li>No certification or compliance statements. A result covers the versions, configuration and time window it names.</li>
@@ -668,9 +606,9 @@
     </div>
   </section>
 
-  <section id="next" aria-labelledby="next-h">
+  <section id="next" data-view-id="next" aria-labelledby="next-h">
     <div class="wrap">
-      <h2 id="next-h">In preparation</h2>
+      <h2 id="next-h" tabindex="-1">In preparation</h2>
       <div class="soon">
         <p>Re-runnable test reports, run on my own testbed, for the software versions and configurations an organization names, each with a cryptographic bill of materials (CBOM). No access to, or scanning of, the organization&rsquo;s systems.</p>
         <p><strong>CBOM deadline monitoring.</strong> A hosted service that checks the CycloneDX CBOMs you produce and upload yourself against public, versioned rules, each with its primary source and the date it was read, checks them again when a rule changes, and tells you which rule matched and where it comes from. It never scans your systems and gives no advice.</p>
@@ -688,9 +626,9 @@
     </div>
   </section>
 
-  <section id="about" aria-labelledby="about-h">
+  <section id="about" data-view-id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <h2 id="about-h">About</h2>
+      <h2 id="about-h" tabindex="-1">About</h2>
       <p>Quantum Daemons is the sole proprietorship of Amon Koike, an independent quantum research engineer in Japan, registered in August 2026. Background in CAE and simulation software.</p>
       <ul class="record">
         <li>IBM Certified Quantum Computation using Qiskit v2.X Developer - Associate</li>
@@ -703,9 +641,9 @@
     </div>
   </section>
 
-  <section id="contact" aria-labelledby="contact-h">
+  <section id="contact" data-view-id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <h2 id="contact-h">Contact</h2>
+      <h2 id="contact-h" tabindex="-1">Contact</h2>
       <ul class="contact">
         <li>Questions about a result: open an issue on the repository that holds it.</li>
         <li>Anything else: a message on <a href="https://www.linkedin.com/in/amon-koike-826013300/">LinkedIn</a>.</li>
@@ -718,53 +656,9 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>Quantum Daemons, Japan. The open-source work can be supported through <a href="https://github.com/sponsors/Quantum-Daemons">GitHub Sponsors</a>.</p>
-    <p>Page last reviewed: 3 December 2026. Use of AI tools: the text and figures were drafted with Anthropic's Claude and reviewed by me before publishing.</p>
+    <p>Page last reviewed: 4 December 2026.</p>
   </div>
 </footer>
-
-<script>
-  // Details for the evidence charts on hover (mouse, pen) and keyboard focus. Every value is also printed and in the table views.
-  (() => {
-    const tip = document.createElement('div');
-    tip.className = 'viz-tip';
-    tip.id = 'viz-tip';
-    tip.setAttribute('role', 'tooltip');
-    tip.hidden = true;
-    document.body.appendChild(tip);
-    const place = (x, y) => {
-      const r = tip.getBoundingClientRect();
-      let left = x + 14, top = y + 16;
-      if (left + r.width > innerWidth - 8) left = x - r.width - 14;
-      if (top + r.height > innerHeight - 8) top = y - r.height - 12;
-      tip.style.left = Math.max(8, left) + 'px';
-      tip.style.top = Math.max(8, top) + 'px';
-    };
-    let focused = null;
-    const placeAt = (el) => { const r = el.getBoundingClientRect(); place(r.left + Math.min(r.width / 2, 160), r.bottom - 10); };
-    for (const el of document.querySelectorAll('[data-tip]')) {
-      el.tabIndex = 0;
-      el.addEventListener('focus', () => {
-        if (!el.matches(':focus-visible')) return; // a mouse click: the hover tooltip already covers it
-        focused = el;
-        tip.textContent = el.dataset.tip;
-        tip.hidden = false;
-        placeAt(el);
-        el.setAttribute('aria-describedby', 'viz-tip');
-      });
-      el.addEventListener('blur', () => { focused = null; tip.hidden = true; el.removeAttribute('aria-describedby'); });
-      el.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'touch') return;
-        tip.textContent = el.dataset.tip;
-        tip.hidden = false;
-        place(e.clientX, e.clientY);
-      });
-      el.addEventListener('pointermove', (e) => { if (!tip.hidden) place(e.clientX, e.clientY); });
-      el.addEventListener('pointerleave', () => { if (focused) { tip.textContent = focused.dataset.tip; placeAt(focused); } else tip.hidden = true; });
-    }
-    // Keep a keyboard-focused tooltip with its row while the page scrolls; hide a hover tooltip.
-    addEventListener('scroll', () => { if (focused) placeAt(focused); else tip.hidden = true; }, { passive: true });
-  })();
-</script>
 
 </body>
 </html>
