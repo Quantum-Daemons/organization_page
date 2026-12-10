@@ -509,6 +509,41 @@
       <p>What changed on the two public demos, upstream and on this page, newest first. Dates are UTC; each change links to where it can be checked.</p>
       <ol class="updates">
         <li>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <ul>
+            <li>Testbed: <code>/qkd-protocols</code> lets MDI-QKD&rsquo;s untrusted relay fake announcements, which can only lower the key rate, and says where monitoring belongs, each line with its sources. The roadmap now says why the testbed does not build an intrusion detector for its BB84 link (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/292">PR #292</a>). <code>/physics</code> says its TNO copy follows TNO&rsquo;s v2.0.5 as it is (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/293">PR #293</a>).</li>
+            <li>Upstream: a proposed rescaling of the asymptotic decoy-state linear programs in TNO&rsquo;s key-rate library, with tests (<a href="https://github.com/TNO-Quantum/communication.qkd_key_rate/pull/11">qkd_key_rate #11</a>, for <a href="https://github.com/TNO-Quantum/communication.qkd_key_rate/issues/10">#10</a>), a report on the key usage XiPKI gives ML-KEM certificates (<a href="https://github.com/xipki/xipki/issues/406">xipki #406</a>), and, as cdxgen&rsquo;s maintainer asked, two follow-up reports with test certificates: SP&nbsp;800-208 hash-based signatures read as classical, and the tools entry naming the bundled binary (<a href="https://github.com/cdxgen/cdxgen/issues/5040">cdxgen #5040</a>, <a href="https://github.com/cdxgen/cdxgen/issues/5041">#5041</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-12-08">8 December 2026</time>
+          <ul>
+            <li>Testbed: strongSwan&nbsp;6.2.0 in the IPsec lane (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/291">PR #291</a>).</li>
+            <li>Upstream: SoftHSMv2 builds with CMake against OpenSSL&nbsp;4 (<a href="https://github.com/softhsm/SoftHSMv2/pull/954">SoftHSMv2 #954</a>, merged), and Kryoptic invalidates private objects&rsquo; handles on logout, as reported in <a href="https://github.com/latchset/kryoptic/issues/618">kryoptic #618</a> (fixed by <a href="https://github.com/latchset/kryoptic/pull/625">#625</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-12-07">7 December 2026</time>
+          <ul>
+            <li>Testbed: how nine TLS&nbsp;1.3 servers answer a ClientHello that reuses an X25519 key share, with s2n-tls&nbsp;1.7.15 as a client and an ML-DSA-65 server (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/288">PR #288</a>). XiPKI&nbsp;6.7.1 makes ML-DSA and composite hierarchies for <code>/ca</code> and Bouncy Castle to read (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/289">PR #289</a>).</li>
+            <li>Upstream: two Japanese documents proposed for the PKI Consortium&rsquo;s CBOM regulation catalogue (<a href="https://github.com/pkic/cbom/issues/106">pkic/cbom #106</a>), and jdnssec-tools fixed the crash reported on 4 December (<a href="https://github.com/dblacka/jdnssec-tools/issues/25">jdnssec-tools #25</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-12-06">6 December 2026</time>
+          <ul>
+            <li>Testbed: <code>/interop</code>, the Interop Matrix: the comparisons CI makes between the labs and other implementations (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/279">PR #279</a>). <code>/ca</code> adds OCSP signed with ML-DSA, checked both ways with OpenSSL&nbsp;4.1.1 and Bouncy Castle&nbsp;1.87 (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/271">#271</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/272">#272</a>), the ACME key change and revocation (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/270">#270</a>), the issuance log&rsquo;s checkpoint as a C2SP signed note (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/269">#269</a>), and its Merkle Tree certificates set beside Chrome&rsquo;s Quantum-resistant Root Program Policy (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/276">#276</a>). <code>/pki</code> adds CMS SignedData with Composite ML-DSA (RFC&nbsp;10082), checked both ways with Bouncy Castle&nbsp;1.87 (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/282">#282</a>).</li>
+            <li>Upstream: proposed fixes for Pebble to answer 409 when an ACME key change names a key another account uses (<a href="https://github.com/letsencrypt/pebble/pull/583">pebble #583</a>) and for zlint to accept <code>-includeSources RFC6960</code> (<a href="https://github.com/zmap/zlint/pull/1138">zlint #1138</a>), and a report on non-canonical base64 in Go&rsquo;s signed notes, for which a change is in review (<a href="https://github.com/golang/go/issues/83742">go #83742</a>).</li>
+          </ul>
+        </li>
+        <li>
+          <time datetime="2026-12-05">5 December 2026</time>
+          <ul>
+            <li>Testbed: release 0.3.0 (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/256">PR #256</a>). <code>/ca</code>&rsquo;s Merkle Tree certificates are checked against BoringSSL&rsquo;s test data and verifier and Boulder&rsquo;s <code>trees/mtx509</code> (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/255">#255</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/257">#257</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/264">#264</a>), with Landmark Distribution Points as a model (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/266">#266</a>). <code>/tls</code> shows which group a TLS&nbsp;1.3 server takes and whether it asks again, checked against rustls&nbsp;0.23.48 (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/260">#260</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/263">#263</a>). <code>/physics</code> puts TNO&rsquo;s decoy-state rate beside the closed form, from a copy computed in the browser that the reader can re-check (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/265">#265</a>, <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/267">#267</a>). Caddy asks for ECDSA P-384 keys for the demos&rsquo; certificates from their next renewal (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/259">#259</a>).</li>
+            <li>Upstream: a proposal to record version 2.2 of the CNSA&nbsp;2.0 FAQ in the PKI Consortium&rsquo;s CBOM catalogue (<a href="https://github.com/pkic/cbom/pull/97">pkic/cbom #97</a>), a report on TNO&rsquo;s key-rate library (<a href="https://github.com/TNO-Quantum/communication.qkd_key_rate/issues/10">qkd_key_rate #10</a>), and a report on cbomctl&rsquo;s ASD rules (<a href="https://github.com/lvlrSajjad/cbomctl/issues/1">cbomctl #1</a>).</li>
+          </ul>
+        </li>
+        <li>
           <time datetime="2026-12-04">4 December 2026</time>
           <ul>
             <li>Testbed: <code>/tls</code> is checked in CI against GnuTLS 3.8.14, whose ML-KEM and ML-DSA come from leancrypto rather than OpenSSL (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/243">PR #243</a>). <code>/ca</code>&rsquo;s Merkle Tree Certificates section lets the reader choose the cosigners&rsquo; ML-DSA set, recovers as trust anchor IDs -08 section 5.6 describes, and shows a renewal&rsquo;s overlap (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/244">PR #244</a>).</li>
@@ -661,7 +696,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>Quantum Daemons, Japan. The open-source work can be supported through <a href="https://github.com/sponsors/Quantum-Daemons">GitHub Sponsors</a>.</p>
-    <p>Page last reviewed: 8 December 2026.</p>
+    <p>Page last reviewed: 10 December 2026.</p>
   </div>
 </footer>
 
