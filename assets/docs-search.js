@@ -15,7 +15,10 @@ its itself just me more most my myself no nor not of off on once only or other o
 out over own same she should so some such than that the their theirs them themselves then there
 these they this those through to too under until up very was we were what when where which while
 who whom why will with would you your yours yourself yourselves`.split(/\s+/));
-  const K1 = 1.2, B = 0.75, SHOWN = 3, ENOUGH = 0.5;
+  // A weak match: the top paragraph holds less than this share of the question's word weight. 0.2474 was chosen on 40
+  // earlier questions and checked on 80 new ones (2026-12-11), where it flagged 12 of 15 unanswerable questions and 12
+  // of 65 answerable ones; the 0.5 used before flagged 15 and 41.
+  const K1 = 1.2, B = 0.75, SHOWN = 3, ENOUGH = 0.2474;
   const tokens = (s) => (s.toLowerCase().match(/[a-z0-9]+/g) || []).filter((t) => !STOP.has(t));
   let index = null;
 
@@ -66,7 +69,7 @@ who whom why will with would you your yours yourself yourselves`.split(/\s+/));
     const r = rank(q);
     if (!r.U.length) { out.append(el('p', 'Type a few words that are not all common ones, such as "key rotation" or "CNSA 2.0".', 'docs-note')); return; }
     if (r.scored[0][0] <= 0) { out.append(el('p', 'No paragraph of these documents contains any of those words.', 'docs-note')); return; }
-    if (!r.strong) out.append(el('p', 'None of these paragraphs contains most of your words, so they may not answer the question.', 'docs-note'));
+    if (!r.strong) out.append(el('p', 'The closest paragraph shares few of your words, so these may not answer the question.', 'docs-note'));
     const list = el('ol', '', 'docs-hits');
     for (const [score, i] of r.scored.slice(0, SHOWN)) {
       if (score <= 0) break;
