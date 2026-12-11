@@ -4,9 +4,9 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const VIEWS = ['overview', 'work', 'upstream', 'updates', 'labels', 'not', 'next', 'about', 'contact'];
+  const VIEWS = ['overview', 'work', 'search', 'upstream', 'updates', 'labels', 'not', 'next', 'about', 'contact'];
   // Anchors that links from before the views may carry (#check …) open the same view.
-  const LEGACY = { top: 'overview', overview: 'overview', check: 'work', upstream: 'upstream', updates: 'updates',
+  const LEGACY = { top: 'overview', overview: 'overview', check: 'work', search: 'search', upstream: 'upstream', updates: 'updates',
     labels: 'labels', not: 'not', next: 'next', about: 'about', contact: 'contact' };
   const sections = new Map([...document.querySelectorAll('main > section[data-view-id]')].map((s) => [s.dataset.viewId, s]));
   const navList = document.querySelector('.views-nav ul');

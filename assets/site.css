@@ -100,6 +100,7 @@ main > section { padding: 44px 0 8px; }
 .spa main > section[data-view-id] { display: none; }
 .spa[data-view="overview"] main > section[data-view-id="overview"],
 .spa[data-view="work"] main > section[data-view-id="work"],
+.spa[data-view="search"] main > section[data-view-id="search"],
 .spa[data-view="upstream"] main > section[data-view-id="upstream"],
 .spa[data-view="updates"] main > section[data-view-id="updates"],
 .spa[data-view="labels"] main > section[data-view-id="labels"],
@@ -360,3 +361,18 @@ main > section > .wrap > p { max-width: 66ch; }
   .tiles-ready .register > li .gist { display: none !important; }
   .register > li { break-inside: avoid; }
 }
+
+/* Search view */
+.docs-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 20px 0 8px; }
+.docs-search label { flex-basis: 100%; font-weight: 700; }
+.docs-search input { flex: 1 1 260px; min-width: 0; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+.docs-search button { padding: 10px 18px; font: inherit; font-weight: 700; color: var(--ink); background: var(--panel); border: 1px solid var(--ink-2); border-radius: 8px; cursor: pointer; }
+.docs-search input:focus-visible, .docs-search button:focus-visible { outline: 3px solid var(--fiber); outline-offset: 2px; }
+.docs-note { color: var(--ink-2); }
+.docs-hits { margin: 16px 0 0; padding-left: 1.4em; }
+.docs-hits > li { margin: 0 0 18px; }
+.docs-where { margin: 0 0 4px; font-weight: 700; overflow-wrap: anywhere; }
+.docs-file { font-weight: 400; color: var(--ink-2); }
+.docs-text { margin: 0; overflow-wrap: anywhere; }
+pre.docs-text { white-space: pre-wrap; font-family: var(--mono, monospace); font-size: 14px; }
+.docs-source { margin-top: 24px; font-size: 14.5px; color: var(--ink-2); }

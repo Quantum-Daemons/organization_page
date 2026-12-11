@@ -19,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261204a">
+<link rel="stylesheet" href="assets/site.css?v=20261211a">
 <script>
   // Draw the view the address names before the page appears (assets/site.js takes over from here).
   (() => {
-    const views = ['overview', 'work', 'upstream', 'updates', 'labels', 'not', 'next', 'about', 'contact'];
-    const legacy = { '': 'overview', top: 'overview', overview: 'overview', check: 'work', upstream: 'upstream',
+    const views = ['overview', 'work', 'search', 'upstream', 'updates', 'labels', 'not', 'next', 'about', 'contact'];
+    const legacy = { '': 'overview', top: 'overview', overview: 'overview', check: 'work', search: 'search', upstream: 'upstream',
       updates: 'updates', labels: 'labels', not: 'not', next: 'next', about: 'about', contact: 'contact' };
     const h = location.hash.replace(/^#/, '');
     let view = legacy[h];
@@ -33,7 +33,8 @@
     if (view) { document.documentElement.classList.add('spa'); document.documentElement.dataset.view = view; }
   })();
 </script>
-<script src="assets/site.js?v=20261204a" defer onerror="document.documentElement.classList.remove('spa')"></script>
+<script src="assets/site.js?v=20261211a" defer onerror="document.documentElement.classList.remove('spa')"></script>
+<script src="assets/docs-search.js?v=20261211a" defer></script>
 </head>
 <body>
 
@@ -56,6 +57,7 @@
       <ul>
         <li><a href="#overview">Overview</a></li>
         <li><a href="#check">Work</a></li>
+        <li><a href="#search">Search</a></li>
         <li><a href="#upstream">Upstream</a></li>
         <li><a href="#updates">Updates</a></li>
         <li><a href="#labels">Labels</a></li>
@@ -476,6 +478,21 @@
     </div>
   </section>
 
+  <section id="search" data-view-id="search" aria-labelledby="search-h">
+    <div class="wrap">
+      <h2 id="search-h" tabindex="-1">Search the testbed&rsquo;s documentation</h2>
+      <p>Type a question or a few words. The three paragraphs of the testbed&rsquo;s documentation that share the most words with them are shown, each linked to where it is.</p>
+      <p class="docs-note">Results are paragraphs from the documentation, shown as written; nothing is generated or summarised.</p>
+      <form id="docs-search-form" class="docs-search" role="search">
+        <label for="docs-q">Question or keywords</label>
+        <input id="docs-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Can we connect our own QKD equipment?">
+        <button type="submit">Search</button>
+      </form>
+      <div id="docs-results" aria-live="polite"></div>
+      <p id="docs-source" class="docs-source">Six documents of the testbed: README, FAQ, limitations, WebUI pages, threat model, and what breaking the lab found (Apache-2.0).</p>
+    </div>
+  </section>
+
   <section id="upstream" data-view-id="upstream" aria-labelledby="upstream-h">
     <div class="wrap">
       <h2 id="upstream-h" tabindex="-1">Upstream contributions</h2>
@@ -509,8 +526,15 @@
       <p>What changed on the two public demos, upstream and on this page, newest first. Dates are UTC; each change links to where it can be checked.</p>
       <ol class="updates">
         <li>
+          <time datetime="2026-12-11">11 December 2026</time>
+          <ul>
+            <li>This page: a <a href="#search">Search</a> view that finds paragraphs of the testbed&rsquo;s documentation by the words they share with a question, and shows them as written with a link to each.</li>
+          </ul>
+        </li>
+        <li>
           <time datetime="2026-12-10">10 December 2026</time>
           <ul>
+            <li>Testbed: the validator runs liboqs 0.17.0 (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/296">pqc-qkd-HybridNetwork#296</a>), and a <a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/blob/main/docs/faq.md">questions page</a> answers in plain words, each answer linking to the document that has it (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/297">#297</a>).</li>
             <li>Testbed: <code>/qkd-protocols</code> lets MDI-QKD&rsquo;s untrusted relay fake announcements, which can only lower the key rate, and says where monitoring belongs, each line with its sources. The roadmap now says why the testbed does not build an intrusion detector for its BB84 link (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/292">PR #292</a>). <code>/physics</code> says its TNO copy follows TNO&rsquo;s v2.0.5 as it is (<a href="https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/pull/293">PR #293</a>).</li>
             <li>Upstream: a proposed rescaling of the asymptotic decoy-state linear programs in TNO&rsquo;s key-rate library, with tests (<a href="https://github.com/TNO-Quantum/communication.qkd_key_rate/pull/11">qkd_key_rate #11</a>, for <a href="https://github.com/TNO-Quantum/communication.qkd_key_rate/issues/10">#10</a>), a report on the key usage XiPKI gives ML-KEM certificates (<a href="https://github.com/xipki/xipki/issues/406">xipki #406</a>), and, as cdxgen&rsquo;s maintainer asked, two follow-up reports with test certificates: SP&nbsp;800-208 hash-based signatures read as classical, and the tools entry naming the bundled binary (<a href="https://github.com/cdxgen/cdxgen/issues/5040">cdxgen #5040</a>, <a href="https://github.com/cdxgen/cdxgen/issues/5041">#5041</a>).</li>
           </ul>
@@ -698,7 +722,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>Quantum Daemons, Japan. The open-source work can be supported through <a href="https://github.com/sponsors/Quantum-Daemons">GitHub Sponsors</a>.</p>
-    <p>Page last reviewed: 10 December 2026.</p>
+    <p>Page last reviewed: 11 December 2026.</p>
   </div>
 </footer>
 
