@@ -90,7 +90,7 @@ who whom why will with would you your yours yourself yourselves`.split(/\s+/));
   async function ready() {
     if (index) return index;
     out.replaceChildren(el('p', 'Loading the documents…', 'docs-note'));
-    const res = await fetch('assets/docs-index.json?v=20261211a');
+    const res = await fetch('assets/docs-index.json?v=20261225a');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     index = build(await res.json());
     src.textContent = `Six documents of the testbed (README, FAQ, limitations, WebUI pages, threat model, and what breaking the lab found), ${index.data.paragraphs.length} paragraphs, as of ${index.data.date} (commit ${index.data.commit.slice(0, 7)}, Apache-2.0).`;
